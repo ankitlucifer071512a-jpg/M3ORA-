@@ -457,6 +457,8 @@ body.no-cursor .cursor-ring {
   margin-bottom: 32px;
 }
 
+.hero__highlight { color:#3B7789; }
+
 .hero__support {
   max-width: 540px;
   font-size: clamp(1.05rem, 1.4vw, 1.25rem);
