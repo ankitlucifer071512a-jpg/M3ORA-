@@ -373,6 +373,7 @@ body.has-enquiry-drawer { overflow:hidden; }
 .why .why__accordion details { border-color:rgba(241,247,250,.2); }
 .why .why__accordion summary::after { color:var(--teal); }
 .why .why__accordion details p { color:rgba(241,247,250,.78); }
+@media(max-width:768px) { .scroll-top { right:calc(16px + 46px + 8px + 46px + 8px); bottom:max(14px,env(safe-area-inset-bottom)); width:46px; height:46px; } }
 
 /* Homepage client rating and feedback form. */
 .client-feedback { padding:clamp(72px,9vw,118px) var(--gutter); background:var(--off-white); }

@@ -1553,7 +1553,7 @@ body.reduce-motion .marquee__track { animation: none; }
   .services__item { gap: 16px; }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 768px) {
   .reels__grid { grid-template-columns:minmax(0,1fr); gap:32px; }
   .reels .reel-card { grid-column:1/-1; }
   .reels .reel-card__media { aspect-ratio:4/5; }
@@ -1592,7 +1592,7 @@ body.reduce-motion .marquee__track { animation: none; }
 .quick-contact__button svg { width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
 .quick-contact__button span { position:absolute; right:calc(100% + 12px); padding:8px 11px; border-radius:7px; background:var(--dark); color:#fff; font-size:.75rem; font-weight:600; white-space:nowrap; opacity:0; visibility:hidden; transform:translateX(5px); transition:opacity .18s ease,transform .18s ease,visibility .18s ease; }
 .quick-contact__button:hover span,.quick-contact__button:focus-visible span { opacity:1; visibility:visible; transform:translateX(0); }
-@media(max-width:520px) { .quick-contact { right:16px; bottom:88px; gap:10px; } .quick-contact__button { width:54px; height:54px; } }
+@media(max-width:768px) { .quick-contact { right:16px; bottom:max(14px,env(safe-area-inset-bottom)); display:flex; flex-direction:row; gap:8px; } .quick-contact__button { width:46px; height:46px; border-width:1px; } .quick-contact__button svg { width:23px; height:23px; } .quick-contact__button span { display:none; } }
 
 /* HIDE UNWANTED SERVICE DECORATIVE SHAPE */
 .services__visual,
