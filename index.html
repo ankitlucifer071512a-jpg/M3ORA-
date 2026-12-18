@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>M3ORA Creative Studio — Make Ideas Memorable</title>
   <meta name="description" content="M3ORA Creative Studio — a creative studio where Mind, Motion & Meaning come together to transform ideas into memorable visual experiences. Branding, motion, web design and digital content.">
+  <meta name="theme-color" content="#F1F7FA">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="M3ORA Creative Studio — Make Ideas Memorable">
+  <meta property="og:description" content="Creative thinking, powerful visuals and meaningful digital experiences by M3ORA Creative Studio.">
+  <meta name="twitter:card" content="summary">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
 </head>
 <body>
 
@@ -24,23 +30,23 @@
   ====================================================== -->
   <header class="navbar" id="navbar">
     <div class="navbar__inner">
-      <a href="#top" class="navbar__logo" aria-label="M3ORA Creative Studio — home">
+      <a href="index.html" class="navbar__logo" aria-label="M3ORA Creative Studio — home">
         <img src="water-mark-logo.png" alt="M3ORA Creative Studio">
       </a>
 
       <nav class="navbar__nav" id="primaryNav" aria-label="Primary">
         <ul class="navbar__links">
-          <li><a href="#work">Work</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#team">Team</a></li>
-          <li><a href="#process">Process</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
 
       <div class="navbar__right">
-        <a href="#contact" class="btn btn--outline navbar__cta">Let's Talk</a>
+        <a href="contact.html#enquiry" class="btn btn--outline navbar__cta">Let's Talk</a>
         <button class="navbar__burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
           <span></span>
           <span></span>
@@ -54,15 +60,15 @@
   <div class="mobile-menu" id="mobileMenu">
     <nav aria-label="Mobile primary">
       <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#team">Team</a></li>
-        <li><a href="#process">Process</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <a href="#contact" class="btn btn--primary mobile-menu__cta">Let's Talk</a>
+    <a href="contact.html#enquiry" class="btn btn--primary mobile-menu__cta">Let's Talk</a>
   </div>
 
   <main id="top">
@@ -88,13 +94,14 @@
       </div>
 
       <div class="hero__media">
+        <img class="hero__marketing" src="Futuristic Digital Marketing Dashboard.png" alt="Futuristic digital marketing dashboard illustration" width="300" height="300" fetchpriority="high">
         <!--
           Place your M3ORA showreel file at: portfolio/m3ora-showreel.mp4
           Once the file exists, this video plays automatically and the
           placeholder below is hidden by script.js. Until then, the
           placeholder is shown and no broken video element appears.
         -->
-        <video class="hero__media-video" id="heroVideo" autoplay muted loop playsinline preload="none">
+        <video class="hero__media-video" id="heroVideo" muted loop playsinline preload="none">
           <source src="portfolio/video/ankit_yt.mp4" type="video/mp4">
         </video>
 
@@ -112,6 +119,8 @@
     ====================================================== -->
     <section class="statement">
       <div class="statement__container">
+        <p class="statement__eyebrow">Creativity that moves brands forward.</p>
+        <p class="statement__body statement__intro-copy">At M3ORA, we bring ideas to life through creative design, animation, motion and digital experiences. We combine imagination with thoughtful execution to help brands communicate their stories visually.</p>
         <h2 class="statement__headline">
           <span class="reveal-word">Every</span> <span class="reveal-word">idea</span>
           <span class="reveal-word">has</span> <span class="reveal-word">a</span>
@@ -140,7 +149,7 @@
     ====================================================== -->
     <section class="reels" id="work">
       <div class="section-head reveal-up">
-        <p class="section-head__eyebrow">Portfolio</p>
+        <p class="section-head__eyebrow">Selected Work. Lasting Impact.</p>
         <h2 class="section-head__title">Visuals — That Move</h2>
       </div>
       <p class="reels__note reveal-up">
@@ -148,8 +157,16 @@
         crafted to turn ideas into memorable visuals.
       </p>
 
+      <div class="work-filters reveal-up" role="group" aria-label="Filter projects">
+        <button class="work-filter is-active" type="button" data-filter="all" aria-pressed="true">All projects</button>
+        <button class="work-filter" type="button" data-filter="branding" aria-pressed="false">Branding</button>
+        <button class="work-filter" type="button" data-filter="video" aria-pressed="false">Video</button>
+        <button class="work-filter" type="button" data-filter="education" aria-pressed="false">Education</button>
+        <button class="work-filter" type="button" data-filter="digital" aria-pressed="false">Digital</button>
+      </div>
+
       <div class="reels__grid">
-        <div class="reel-card reveal-up" data-visual="1" data-project="0">
+        <div class="reel-card reveal-up" data-visual="1" data-project="0" data-category="branding video">
           <div class="reel-card__media">
             <video
               src="portfolio/video/savefy.mp4"
@@ -167,7 +184,7 @@
           </div>
         </div>
 
-        <div class="reel-card reveal-up" data-visual="2" data-project="1">
+        <div class="reel-card reveal-up" data-visual="2" data-project="1" data-category="video">
           <div class="reel-card__media">
             <video
               src="portfolio/video/tvs.mp4"
@@ -185,7 +202,7 @@
           </div>
         </div>
 
-        <div class="reel-card reveal-up" data-visual="3" data-project="2">
+        <div class="reel-card reveal-up" data-visual="3" data-project="2" data-category="video education">
           <div class="reel-card__media">
             <video
               src="portfolio/video/chanakya_ias.mp4"
@@ -203,7 +220,7 @@
           </div>
         </div>
 
-        <div class="reel-card reveal-up" data-visual="4" data-project="3">
+        <div class="reel-card reveal-up" data-visual="4" data-project="3" data-category="branding video">
           <div class="reel-card__media">
             <video
               src="portfolio/video/leo.mp4"
@@ -221,7 +238,7 @@
           </div>
         </div>
 
-        <div class="reel-card reveal-up" data-visual="5" data-project="4">
+        <div class="reel-card reveal-up" data-visual="5" data-project="4" data-category="video">
           <div class="reel-card__media">
             <video
               src="portfolio/video/cloth_2_1.mp4"
@@ -239,7 +256,7 @@
           </div>
         </div>
 
-        <div class="reel-card reveal-up" data-visual="6" data-project="5">
+        <div class="reel-card reveal-up" data-visual="6" data-project="5" data-category="digital video">
           <div class="reel-card__media">
             <video
               src="portfolio/video/medbell.mp4"
@@ -257,6 +274,7 @@
           </div>
         </div>
       </div>
+      <div class="page-actions home-section-actions"><a class="btn btn--outline" href="work.html">View All Projects</a></div>
     </section>
 
     <!-- Case study overlay — content is populated dynamically by script.js
@@ -300,7 +318,7 @@
     ====================================================== -->
     <section class="services" id="services">
       <div class="section-head reveal-up">
-        <p class="section-head__eyebrow">Capabilities</p>
+        <p class="section-head__eyebrow">Our Creative Expertise</p>
         <h2 class="section-head__title">What We Create</h2>
       </div>
 
@@ -368,6 +386,7 @@
       </ul>
 
       <div class="services__preview" id="servicesPreview" aria-hidden="true"></div>
+      <div class="page-actions home-section-actions"><a class="btn btn--outline" href="services.html">Explore All Services</a></div>
     </section>
 
     <!-- Service detail overlay — content is populated dynamically by
@@ -428,6 +447,7 @@
           </p>
         </div>
       </div>
+    </section>
 
       <!-- Editorial photo pair — replace with your own images anytime,
            just keep the same file names or update the src paths below -->
@@ -439,7 +459,7 @@
           <img src="image/branding.png" alt="The M3ORA team reviewing creative work together">
         </figure>
       </div>
-    </section> -->
+    </div> -->
 
     <!-- =====================================================
          TEAM
@@ -498,7 +518,7 @@
     <section class="process" id="process">
       <div class="section-head reveal-up">
         <p class="section-head__eyebrow">Approach</p>
-        <h2 class="section-head__title">How We Create</h2>
+        <h2 class="section-head__title">From Idea to Impact</h2>
       </div>
 
       <ol class="process__list">
@@ -512,8 +532,8 @@
         <li class="process__item reveal-up">
           <span class="process__index">02</span>
           <div class="process__content">
-            <h3>Define</h3>
-            <p>Finding the right creative direction and visual language.</p>
+            <h3>Strategize</h3>
+            <p>Defining the right creative direction and visual language.</p>
           </div>
         </li>
         <li class="process__item reveal-up">
@@ -545,18 +565,40 @@
     ====================================================== -->
     <section class="why">
       <div class="why__container">
-        <p class="why__line reveal-up">Creative enough<br>to stand out.</p>
-        <p class="why__line reveal-up">Professional enough<br>to be trusted.</p>
-        <p class="why__line reveal-up">Human enough<br>to connect.</p>
+        <div class="why__intro">
+          <p class="section-head__eyebrow">Why M3ORA?</p>
+          <h2 class="why__line reveal-up">Creative enough<br><span>to stand out.</span></h2>
+          <p class="why__support">Professional enough to be trusted. Human enough to connect.</p>
+        </div>
+        <div class="why__accordion">
+          <details><summary>Strategic thinking</summary><p>We understand the purpose behind every project before creating the final visual.</p></details>
+          <details><summary>Creative execution</summary><p>We combine imagination, design and technology to deliver thoughtful creative solutions.</p></details>
+          <details><summary>Attention to detail</summary><p>Every element, movement and composition is considered with care.</p></details>
+          <details><summary>Quality-driven approach</summary><p>We focus on refined work and meaningful visual experiences.</p></details>
+          <details><summary>Client-focused collaboration</summary><p>We believe the best outcomes come from understanding and working closely with our clients.</p></details>
+          <details><summary>Meaningful visual storytelling</summary><p>We shape design and motion around the story a brand needs to communicate.</p></details>
+        </div>
       </div>
     </section>
 
     <!-- =====================================================
          INDUSTRIES
     ====================================================== -->
-    <section class="industries">
+    <section class="industries" id="industries">
       <div class="section-head section-head--center reveal-up">
+        <p class="section-head__eyebrow">Creative solutions for every industry.</p>
         <h2 class="section-head__title">Built for brands that want to be remembered.</h2>
+      </div>
+
+      <div class="industries__grid">
+        <article><span>01</span><h3>Real Estate &amp; Architecture</h3><p>Distinctive visuals for spaces, places and property brands.</p></article>
+        <article><span>02</span><h3>Education &amp; E-learning</h3><p>Clear, engaging communication for learning experiences.</p></article>
+        <article><span>03</span><h3>Healthcare &amp; Wellness</h3><p>Thoughtful content that makes services easier to understand.</p></article>
+        <article><span>04</span><h3>Technology &amp; Software</h3><p>Design and motion that bring digital products into focus.</p></article>
+        <article><span>05</span><h3>E-commerce &amp; Retail</h3><p>Product-led creative made to connect across digital channels.</p></article>
+        <article><span>06</span><h3>Food &amp; Hospitality</h3><p>Visual storytelling for experiences people want to discover.</p></article>
+        <article><span>07</span><h3>Finance &amp; Banking</h3><p>Considered communication for services built on trust.</p></article>
+        <article><span>08</span><h3>Startups &amp; Emerging Brands</h3><p>Flexible creative foundations for ideas on the move.</p></article>
       </div>
 
       <div class="marquee" aria-hidden="true">
@@ -575,6 +617,82 @@
           <span>Personal Brands</span><span>Events</span><span>Agencies</span>
         </div>
       </div>
+      <div class="page-actions home-section-actions"><a class="btn btn--outline" href="industries.html">Explore Industries</a></div>
+    </section>
+
+    <section class="showreel" id="showreel" aria-labelledby="showreelTitle">
+      <div class="section-head reveal-up"><p class="section-head__eyebrow">The studio in motion</p><h2 class="section-head__title" id="showreelTitle">Creativity in Motion.</h2></div>
+      <div class="showreel__stage reveal-up">
+        <video id="showreelVideo" controls playsinline preload="none" aria-label="M3ORA studio showreel"></video>
+        <div class="showreel__placeholder"><span class="showreel__mark">M<span>3</span>ORA</span><p>Showreel in the making</p><small>Add your film at <code>portfolio/video/m3ora-showreel.mp4</code></small></div>
+      </div>
+    </section>
+
+    <section class="client-feedback" id="testimonials" aria-labelledby="feedbackTitle">
+      <div class="client-feedback__inner">
+        <div class="client-feedback__intro">
+          <p class="section-head__eyebrow">Client feedback</p>
+          <h2 id="feedbackTitle">Good work grows through <span>good collaboration.</span></h2>
+          <p>Every project is a partnership. Tell us how the experience felt, what worked well, and where we can make the next one even better.</p>
+          <div class="client-feedback__promise"><span aria-hidden="true">&#10003;</span><p>Your feedback helps M3ORA keep creating thoughtful, dependable work.</p></div>
+        </div>
+        <form class="feedback-card" id="clientFeedbackForm">
+          <p class="feedback-card__eyebrow">Share your experience</p>
+          <h3>How would you rate working with us?</h3>
+          <div class="feedback-stars" role="group" aria-label="Choose a rating from one to five stars">
+            <button type="button" data-rating="1" aria-label="1 star" aria-pressed="false">&#9733;</button>
+            <button type="button" data-rating="2" aria-label="2 stars" aria-pressed="false">&#9733;</button>
+            <button type="button" data-rating="3" aria-label="3 stars" aria-pressed="false">&#9733;</button>
+            <button type="button" data-rating="4" aria-label="4 stars" aria-pressed="false">&#9733;</button>
+            <button type="button" data-rating="5" aria-label="5 stars" aria-pressed="false">&#9733;</button>
+          </div>
+          <label>Your name <span>(optional)</span><input name="name" autocomplete="name" placeholder="How should we credit you?"></label>
+          <label>Project or service <span>(optional)</span><input name="project" placeholder="For example, brand identity or video editing"></label>
+          <label>Your feedback <span>(optional)</span><textarea name="feedback" rows="3" placeholder="What stood out about working together?"></textarea></label>
+          <input type="hidden" name="rating" value="">
+          <p class="feedback-card__status" id="feedbackStatus" aria-live="polite">Your email app will open with your rating and feedback ready to send.</p>
+          <button class="btn btn--primary feedback-card__submit" type="submit">Send Your Rating <span aria-hidden="true">&#8599;</span></button>
+          <small class="feedback-card__note">Ratings are shared publicly only with your approval.</small>
+        </form>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="section-head reveal-up"><p class="section-head__eyebrow">Good questions</p><h2 class="section-head__title">Clear answers.</h2></div>
+      <div class="faq__list">
+        <details><summary>What services does M3ORA provide?</summary><p>We create brand identities, graphic design, 2D and 3D animation, motion graphics, video content, UI/UX and digital experiences.</p></details>
+        <details><summary>How can I start a project?</summary><p>Send us a note using the enquiry form or email. Share what you are building, what you need, and any useful references.</p></details>
+        <details><summary>Do you work with startups and established businesses?</summary><p>Yes. We work with teams and brands at different stages, shaping the creative approach around the project.</p></details>
+        <details><summary>Can I request a custom creative solution?</summary><p>Absolutely. Tell us about your goals and we can discuss the right combination of services.</p></details>
+        <details><summary>How does the project process work?</summary><p>We discover the brief, define a direction, create, refine with feedback, and deliver the agreed work.</p></details>
+        <details><summary>How long does a project usually take?</summary><p>Timing depends on the scope and feedback process. We will discuss a suitable schedule after learning about your project.</p></details>
+        <details><summary>How can I discuss my project requirements?</summary><p>Use the enquiry form below or email <a href="mailto:ankitstockvibe@gmail.com">ankitstockvibe@gmail.com</a>.</p></details>
+        <details><summary>Do you work with international clients?</summary><p>We can discuss projects with clients wherever they are. Get in touch with your requirements.</p></details>
+      </div>
+    </section>
+
+    <section class="insights" id="insights">
+      <div class="section-head reveal-up"><p class="section-head__eyebrow">Notes from the studio</p><h2 class="section-head__title">Ideas Worth Sharing.</h2></div>
+      <p class="insights__intro">Thoughts on design, animation, branding and digital experiences.</p>
+      <div class="insights__draft"><span>Articles are on the way</span><p>We’re preparing the first M3ORA studio notes. No articles have been published yet.</p></div>
+      <a class="btn btn--outline" href="blog.html">View Blog</a>
+    </section>
+
+    <section class="enquiry" id="enquiry">
+      <div class="enquiry__intro"><p class="section-head__eyebrow">Let’s connect</p><h2>Have a project<br>in mind?</h2><p>Tell us what you’re thinking. We’ll get back to you using the contact details you share.</p><a href="mailto:ankitstockvibe@gmail.com">ankitstockvibe@gmail.com</a></div>
+      <form class="enquiry__form" id="enquiryForm">
+        <label>Full name<input name="name" autocomplete="name" required></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+        <label>Phone number <span>(optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+        <label>Company / brand<input name="company" autocomplete="organization"></label>
+        <label>Service required<select name="service"><option value="">Choose a service</option><option>Branding &amp; Graphic Design</option><option>2D Animation</option><option>3D Animation</option><option>Motion Graphics</option><option>Video Production &amp; Editing</option><option>UI/UX Design</option><option>Multiple Services</option><option>Other</option></select></label>
+        <label>Project budget <span>(optional)</span><input name="budget" placeholder="Your estimate or 'to be discussed'"></label>
+        <label>Project timeline<input name="timeline" placeholder="Flexible / target date"></label>
+        <label class="enquiry__wide">Tell us about your project<textarea name="message" rows="4" required></textarea></label>
+        <label class="enquiry__honeypot" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="enquiry__status enquiry__wide" id="enquiryStatus" aria-live="polite">This form will prepare an email to M3ORA; it does not submit to a server.</p>
+        <button class="btn btn--primary enquiry__wide" type="submit">Prepare Enquiry</button>
+      </form>
     </section>
 
     <!-- =====================================================
@@ -611,33 +729,31 @@
   <!-- =====================================================
        FOOTER
   ====================================================== -->
-  <footer class="footer">
-    <div class="footer__top">
-      <div class="footer__brand">
-        <img src="watermark2.png" alt="M3ORA Creative Studio" class="footer__logo">
-        <p class="footer__tagline">Make Ideas Memorable.</p>
+      <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__brandmark" aria-label="M3ORA home"><img src="watermark2.png" alt="M3ORA Creative Studio" class="footer__logo"></a>
+          <p class="footer__description">We bring Mind, Motion &amp; Meaning together to make ideas memorable through design, animation and digital experiences.</p>
+          <div class="footer__follow"><p class="footer__eyebrow">Follow our journey</p>
+            <div class="footer__social" aria-label="Social profiles"><span class="footer__social-icon" role="img" aria-label="Instagram profile link not provided">ig</span><span class="footer__social-icon" role="img" aria-label="LinkedIn profile link not provided">in</span><span class="footer__social-icon" role="img" aria-label="Behance profile link not provided">Be</span></div>
+            <small class="footer__social-note">Social profile links will be added when available.</small>
+          </div>
+        </div>
+        <nav class="footer__column" aria-label="Explore"><h2 class="footer__heading">Explore</h2><a href="index.html">Home</a><a href="work.html">Work</a><a href="about.html">About</a><a href="services.html">Services</a><a href="industries.html">Industries</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav>
+        <nav class="footer__column footer__column--services" aria-label="What we do"><h2 class="footer__heading">What We Do</h2><a href="services.html#brand-identity">Branding &amp; Graphic Design</a><a href="services.html#animation-2d">2D Animation</a><a href="services.html#animation-3d">3D Animation &amp; Visualization</a><a href="services.html#motion-graphics">Motion Graphics</a><a href="services.html#video-production">Video Production &amp; Editing</a><a href="services.html#digital-design">UI/UX &amp; Digital Design</a><a href="services.html#digital-marketing">Digital Marketing</a><a href="services.html#seo">SEO</a><a href="services.html#social-media-marketing">Social Media Marketing</a><a href="services.html#paid-ads">Google &amp; Meta Ads</a><a href="services.html#website-development">Website Development</a><a href="services.html#custom-software">Custom Software</a><a href="services.html#ai-solutions">AI Solutions</a></nav>
+        <div class="footer__connect"><h2 class="footer__heading">Let's Connect</h2>
+          <div class="footer__contact-item"><span class="footer__contact-icon" aria-hidden="true">&#9993;</span><div><span class="footer__eyebrow">Email us</span><a href="mailto:ankitstockvibe@gmail.com">ankitstockvibe@gmail.com</a></div></div>
+          <div class="footer__contact-item"><span class="footer__contact-icon" aria-hidden="true">&#9742;</span><div><span class="footer__eyebrow">Call us</span><a href="tel:+918434959801">84349 59801</a><a href="tel:+919508544535">95085 44535</a><a href="tel:+918873181698">88731 81698</a></div></div>
+          <a href="contact.html#enquiry" class="footer__talk">Have a project in mind? <span>Let's talk &#8599;</span></a>
+        </div>
       </div>
-
-      <nav class="footer__links" aria-label="Footer">
-        <a href="#work">Work</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#team">Team</a>
-        <a href="#process">Process</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
-      <div class="footer__social" aria-label="Social media">
-        <a href="#" aria-label="M3ORA on Instagram">Instagram</a>
-        <a href="#" aria-label="M3ORA on LinkedIn">LinkedIn</a>
-        <a href="#" aria-label="M3ORA on Behance">Behance</a>
-      </div>
-    </div>
-
-    <div class="footer__bottom">
-      <p>&copy; 2026 M3ORA Creative Studio. All rights reserved.</p>
+      <div class="footer__capabilities" aria-label="M3ORA capabilities"><a href="services.html#brand-identity"><span aria-hidden="true">&#10039;</span> Creative Design</a><a href="services.html#animation-2d"><span aria-hidden="true">&#9675;</span> Animation &amp; Motion</a><a href="services.html#video-production"><span aria-hidden="true">&#9654;</span> Video Storytelling</a><a href="services.html#digital-design"><span aria-hidden="true">&#8984;</span> Digital Experiences</a></div>
+      <div class="footer__bottom"><p>&copy; <span id="copyrightYear">2026</span> M3ORA Creative Studio. All rights reserved.</p><p class="footer__signature">Make Ideas Memorable.</p></div>
     </div>
   </footer>
+
+  <button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>
 
   <script src="script.js"></script>
 </body>

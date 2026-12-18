@@ -41,6 +41,11 @@ document.addEventListener('DOMContentLoaded', () => {
     navbar.classList.remove('navbar--menu-open');
     burgerBtn.setAttribute('aria-expanded', 'false');
     burgerBtn.setAttribute('aria-label', 'Open menu');
+    mobileMenu.querySelectorAll('.nav-dropdown.is-open').forEach((item) => {
+      item.classList.remove('is-open');
+      item.querySelector('.nav-dropdown__toggle').setAttribute('aria-expanded', 'false');
+      item.querySelector('.nav-dropdown__menu').hidden = true;
+    });
     body.style.overflow = '';
   };
 
@@ -51,6 +56,120 @@ document.addEventListener('DOMContentLoaded', () => {
     burgerBtn.setAttribute('aria-label', 'Close menu');
     body.style.overflow = 'hidden';
   };
+
+  /* Expand the shared Services and Industries navigation on every page. */
+  const navServiceLinks = [
+    ['Services Overview', 'services.html'],
+    ['Branding & Identity', 'services.html#brand-identity'],
+    ['Digital Marketing', 'services.html#digital-marketing'],
+    ['SEO', 'services.html#seo'],
+    ['Social Media Marketing', 'services.html#social-media-marketing'],
+    ['Google & Meta Ads', 'services.html#paid-ads'],
+    ['Website Development', 'services.html#website-development'],
+    ['Custom Software', 'services.html#custom-software'],
+    ['AI Solutions', 'services.html#ai-solutions'],
+    ['2D Animation', 'services.html#animation-2d'],
+    ['3D Animation & Visualization', 'services.html#animation-3d'],
+    ['Motion Graphics', 'services.html#motion-graphics'],
+    ['Video Production & Editing', 'services.html#video-production'],
+    ['UI/UX & Digital Design', 'services.html#digital-design']
+  ];
+  const navIndustryLinks = [
+    ['All Industries', 'industries.html'],
+    ['Healthcare & Medical', 'healthcare-medical'], ['Education & EdTech', 'education-edtech'],
+    ['E-commerce & Retail', 'ecommerce-retail'], ['Real Estate & Property', 'real-estate-property'],
+    ['Finance & FinTech', 'finance-fintech'], ['Travel & Hospitality', 'travel-hospitality'],
+    ['Manufacturing', 'manufacturing'], ['Automotive', 'automotive'],
+    ['Food & Beverage', 'food-beverage'], ['Professional Services', 'professional-services'],
+    ['Technology & Software', 'technology-software'], ['Startups & Emerging Brands', 'startups-emerging-brands']
+  ].map(([label, id]) => [label, `industries.html#${id}`]);
+
+  const enhanceDropdown = (list, link, title, items, key) => {
+    if (!list || !link) return null;
+    const item = link.closest('li');
+    if (!item) return null;
+    item.classList.add('nav-dropdown', `nav-dropdown--${key}`);
+    const activePage = link.getAttribute('aria-current') === 'page' || new URL(link.href, window.location.href).pathname === window.location.pathname;
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'nav-dropdown__toggle';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-haspopup', 'true');
+    toggle.innerHTML = `${title}<span class="nav-dropdown__chevron" aria-hidden="true"></span>`;
+    if (activePage) toggle.setAttribute('aria-current', 'page');
+
+    const menu = document.createElement('div');
+    menu.className = 'nav-dropdown__menu';
+    menu.id = `${key}Menu-${list.closest('.mobile-menu') ? 'mobile' : 'desktop'}`;
+    menu.setAttribute('aria-label', `${title} links`);
+    menu.setAttribute('hidden', '');
+    items.forEach(([label, href], index) => {
+      const anchor = document.createElement('a');
+      anchor.href = href;
+      anchor.textContent = label;
+      if (activePage && index === 0) anchor.setAttribute('aria-current', 'page');
+      menu.append(anchor);
+    });
+    toggle.setAttribute('aria-controls', menu.id);
+    item.replaceChildren(toggle, menu);
+
+    const setOpen = (open) => {
+      item.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+    };
+    const mobileNav = Boolean(list.closest('.mobile-menu'));
+    toggle.addEventListener('click', (event) => {
+      event.preventDefault();
+      setOpen(mobileNav ? !item.classList.contains('is-open') : true);
+    });
+    item.addEventListener('mouseenter', () => {
+      if (!mobileNav) setOpen(true);
+    });
+    item.addEventListener('mouseleave', () => {
+      if (!mobileNav) setOpen(false);
+    });
+    item.addEventListener('focusin', () => { if (!mobileNav) setOpen(true); });
+    item.addEventListener('focusout', (event) => {
+      if (!item.contains(event.relatedTarget)) setOpen(false);
+    });
+    return item;
+  };
+
+  [
+    { selector: '.navbar__links', items: navServiceLinks, title: 'Services', key: 'services' },
+    { selector: '.mobile-menu nav ul', items: navServiceLinks, title: 'Services', key: 'services' }
+  ].forEach((config) => {
+    const list = document.querySelector(config.selector);
+    const link = list && list.querySelector('a[href="services.html"]');
+    const serviceItem = enhanceDropdown(list, link, config.title, config.items, config.key);
+    if (!list || !serviceItem) return;
+    const industryItem = document.createElement('li');
+    const industryLink = document.createElement('a');
+    industryLink.href = 'industries.html';
+    industryLink.textContent = 'Industries';
+    industryItem.append(industryLink);
+    list.insertBefore(industryItem, serviceItem.nextSibling);
+    enhanceDropdown(list, industryLink, 'Industries', navIndustryLinks, 'industries');
+  });
+
+  document.addEventListener('click', (event) => {
+    document.querySelectorAll('.nav-dropdown.is-open').forEach((item) => {
+      if (item.contains(event.target)) return;
+      item.classList.remove('is-open');
+      item.querySelector('.nav-dropdown__toggle').setAttribute('aria-expanded', 'false');
+      item.querySelector('.nav-dropdown__menu').hidden = true;
+    });
+  });
+  window.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.nav-dropdown.is-open').forEach((item) => {
+      item.classList.remove('is-open');
+      item.querySelector('.nav-dropdown__toggle').setAttribute('aria-expanded', 'false');
+      item.querySelector('.nav-dropdown__menu').hidden = true;
+      item.querySelector('.nav-dropdown__toggle').focus();
+    });
+  });
 
   burgerBtn.addEventListener('click', () => {
     const isOpen = mobileMenu.classList.contains('is-open');
@@ -129,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    heroVideo.load();
+    // The hero slot stays empty until the studio showreel is provided.
   }
 
   /* -----------------------------------------------------
@@ -335,6 +454,8 @@ document.addEventListener('DOMContentLoaded', () => {
       idealFor: ['Startups', 'Brands', 'Technology', 'Creators']
     }
   ];
+  // Shared read-only project data for the portfolio and case-study pages.
+  window.M3ORA_PROJECTS = PROJECTS;
 
   /* -----------------------------------------------------
      3e. PORTFOLIO VIDEO PLAY/PAUSE (tap/click to play — no autoplay)
@@ -342,6 +463,25 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.reel-card__media').forEach((media) => {
     const video = media.querySelector('video');
     if (!video) return;
+
+    video.muted = true;
+    video.loop = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    const card = media.closest('.reel-card');
+    if (card && !card.querySelector('.reel-card__social-head')) {
+      const head = document.createElement('div'); head.className = 'reel-card__social-head';
+      const avatar = document.createElement('img'); avatar.className = 'reel-card__avatar'; avatar.src = 'water-mark-logo.png'; avatar.alt = '';
+      const account = document.createElement('div'); account.className = 'reel-card__account';
+      const name = document.createElement('strong'); name.textContent = 'M3ORA Creative Studio';
+      const category = document.createElement('span'); category.textContent = card.querySelector('.reel-card__category')?.textContent || 'Creative project';
+      account.append(name, category);
+      const more = document.createElement('span'); more.className = 'reel-card__more'; more.textContent = '...';
+      head.append(avatar, account, more); card.insertBefore(head, media);
+      const actions = document.createElement('div'); actions.className = 'reel-card__social-actions'; actions.setAttribute('aria-hidden', 'true');
+      actions.innerHTML = '<button class="reel-card__like" type="button" aria-label="Like this project" aria-pressed="false">\u2661</button><span aria-hidden="true">\u25cb</span><span aria-hidden="true">\u27a4</span><span class="reel-card__bookmark" aria-hidden="true">\u25c7</span>';
+      media.after(actions);
+    }
 
     const togglePlay = () => {
       if (video.paused) {
@@ -364,6 +504,26 @@ document.addEventListener('DOMContentLoaded', () => {
     video.addEventListener('ended', () => media.classList.remove('is-playing')); // loop attr replays; class reset is a safety net
     video.addEventListener('pause', () => media.classList.remove('is-playing'));
     video.addEventListener('play', () => media.classList.add('is-playing'));
+  });
+
+  if ('IntersectionObserver' in window) {
+    const reelAutoplay = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      const video = entry.target.querySelector('video');
+      if (!video) return;
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    }), { threshold: .35 });
+    document.querySelectorAll('.reel-card:not(#projectGrid .reel-card)').forEach((card) => reelAutoplay.observe(card));
+  } else document.querySelectorAll('.reel-card:not(#projectGrid .reel-card) video').forEach((video) => video.play().catch(() => {}));
+
+  document.addEventListener('click', (event) => {
+    const like = event.target.closest('.reel-card__like');
+    if (!like) return;
+    const liked = like.getAttribute('aria-pressed') !== 'true';
+    like.setAttribute('aria-pressed', String(liked));
+    like.setAttribute('aria-label', liked ? 'Unlike this project' : 'Like this project');
+    like.textContent = liked ? '\u2665' : '\u2661';
+    like.classList.toggle('is-liked', liked);
   });
 
   /* -----------------------------------------------------
@@ -577,5 +737,184 @@ document.addEventListener('DOMContentLoaded', () => {
       window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     });
   });
+
+  /* Project filters keep the original project cards and case studies intact. */
+  const filterButtons = document.querySelectorAll('.work-filter');
+  const projectCards = document.querySelectorAll('.reel-card[data-category]');
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      filterButtons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      projectCards.forEach((card) => {
+        card.hidden = filter !== 'all' && !card.dataset.category.split(' ').includes(filter);
+      });
+    });
+  });
+
+  /* Highlight the visible one-page section in the desktop navigation. */
+  const navLinks = document.querySelectorAll('.navbar__links a[href^="#"]');
+  const navSections = [...navLinks].map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          const active = link.getAttribute('href') === `#${entry.target.id}`;
+          link.classList.toggle('is-current', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    navSections.forEach((section) => navObserver.observe(section));
+  }
+
+  /* Email handoff is explicit: no success is reported as a server submission. */
+  const enquiryForm = document.getElementById('enquiryForm');
+  const enquiryStatus = document.getElementById('enquiryStatus');
+  if (enquiryForm) {
+    enquiryForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!enquiryForm.reportValidity()) return;
+      const fields = new FormData(enquiryForm);
+      if (fields.get('website')) {
+        enquiryStatus.textContent = 'The enquiry could not be prepared. Please contact us by email instead.';
+        return;
+      }
+      const subject = encodeURIComponent(`M3ORA project enquiry — ${fields.get('name')}`);
+      const body = encodeURIComponent([
+        `Name: ${fields.get('name')}`, `Email: ${fields.get('email')}`,
+        `Phone: ${fields.get('phone') || 'Not provided'}`, `Company: ${fields.get('company') || 'Not provided'}`,
+        `Service: ${fields.get('service') || 'Not selected'}`, `Budget: ${fields.get('budget') || 'Not specified'}`,
+        `Timeline: ${fields.get('timeline') || 'Not specified'}`, '', 'Project details:', fields.get('message')
+      ].join('\n'));
+      enquiryStatus.textContent = 'Your email app should open with the enquiry ready. Send it there to contact M3ORA.';
+      window.location.href = `mailto:ankitstockvibe@gmail.com?subject=${subject}&body=${body}`;
+    });
+  }
+
+  const feedbackForm = document.getElementById('clientFeedbackForm');
+  if (feedbackForm) {
+    const ratingField = feedbackForm.elements.rating;
+    const ratingButtons = [...feedbackForm.querySelectorAll('[data-rating]')];
+    ratingButtons.forEach((button) => button.addEventListener('click', () => {
+      const rating = Number(button.dataset.rating);
+      ratingField.value = String(rating);
+      ratingButtons.forEach((star) => {
+        const selected = Number(star.dataset.rating) <= rating;
+        star.classList.toggle('is-selected', selected);
+        star.setAttribute('aria-pressed', String(Number(star.dataset.rating) === rating));
+      });
+      document.getElementById('feedbackStatus').textContent = `${rating} out of 5 stars selected. Add a note if you'd like, then send your rating.`;
+    }));
+    feedbackForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const rating = Number(ratingField.value);
+      const status = document.getElementById('feedbackStatus');
+      if (!rating || rating < 1 || rating > 5) {
+        status.textContent = 'Please choose a star rating before sending your feedback.';
+        ratingButtons[0].focus();
+        return;
+      }
+      const values = new FormData(feedbackForm);
+      const subject = encodeURIComponent(`M3ORA client feedback — ${rating}/5 stars`);
+      const body = encodeURIComponent([
+        `Rating: ${rating}/5 stars`, `Name: ${values.get('name') || 'Not provided'}`,
+        `Project or service: ${values.get('project') || 'Not provided'}`, '',
+        'Feedback:', values.get('feedback') || 'No written feedback provided.'
+      ].join('\n'));
+      status.textContent = 'Your email app should open with your rating ready. Send it there to share your feedback with M3ORA.';
+      window.location.href = `mailto:ankitstockvibe@gmail.com?subject=${subject}&body=${body}`;
+    });
+  }
+
+  const showreel = document.getElementById('showreelVideo');
+  const showreelSource = 'portfolio/video/m3ora-showreel.mp4';
+  if (showreel) {
+    showreel.addEventListener('loadeddata', () => showreel.closest('.showreel__stage').classList.add('has-video'));
+    showreel.addEventListener('error', () => showreel.closest('.showreel__stage').classList.remove('has-video'));
+    showreel.src = showreelSource;
+    showreel.load();
+  }
+
+  /* Quick enquiry drawer: prepares a real email draft without claiming server delivery. */
+  const drawer = document.createElement('div');
+  drawer.className = 'enquiry-drawer';
+  drawer.hidden = true;
+  drawer.innerHTML = `
+    <button class="enquiry-drawer__backdrop" type="button" aria-label="Close enquiry form"></button>
+    <section class="enquiry-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
+      <button class="enquiry-drawer__close" type="button" aria-label="Close enquiry form">&times;</button>
+      <p class="enquiry-drawer__eyebrow">Let's work together</p>
+      <h2 id="drawerTitle">Let's talk about your project.</h2>
+      <p class="enquiry-drawer__intro">Share your requirements and let's find the right creative solution for your business.</p>
+      <form class="enquiry-drawer__form">
+        <label><span>Your name <b>*</b></span><input name="name" autocomplete="name" required></label>
+        <label><span>Email address <b>*</b></span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span>Phone number</span><input name="phone" type="tel" autocomplete="tel"></label>
+        <label><span>What do you need? <b>*</b></span><select name="service" required><option value="">Select a service</option><option>Branding &amp; Graphic Design</option><option>Animation &amp; Motion Graphics</option><option>Video Production &amp; Editing</option><option>UI/UX &amp; Web Design</option><option>Digital Marketing</option><option>Other</option></select></label>
+        <label class="enquiry-drawer__honeypot">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="enquiry-drawer__status" aria-live="polite">Submitting opens your email app so you can send the enquiry.</p>
+        <button class="enquiry-drawer__submit" type="submit">Send Enquiry <span aria-hidden="true">&#8599;</span></button>
+      </form>
+    </section>`;
+  document.body.append(drawer);
+  const panel = drawer.querySelector('.enquiry-drawer__panel');
+  const closeDrawer = () => {
+    if (drawer.hidden) return;
+    drawer.classList.remove('is-open');
+    document.body.classList.remove('has-enquiry-drawer');
+    window.setTimeout(() => { drawer.hidden = true; }, 260);
+    drawer.returnFocus?.focus();
+  };
+  const openDrawer = (trigger) => {
+    drawer.returnFocus = trigger.closest('.mobile-menu') ? burgerBtn : trigger;
+    drawer.hidden = false;
+    document.body.classList.add('has-enquiry-drawer');
+    requestAnimationFrame(() => drawer.classList.add('is-open'));
+    window.setTimeout(() => drawer.querySelector('input[name="name"]').focus(), 80);
+  };
+  document.querySelectorAll('.navbar__cta,.mobile-menu__cta,.footer__talk,.final-cta__btn,a[href="contact.html#enquiry"]').forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (document.getElementById('mobileMenu')?.classList.contains('is-open')) closeMenu();
+      openDrawer(trigger);
+    });
+  });
+  drawer.querySelectorAll('.enquiry-drawer__close,.enquiry-drawer__backdrop').forEach((button) => button.addEventListener('click', closeDrawer));
+  document.addEventListener('keydown', (event) => {
+    if (drawer.hidden) return;
+    if (event.key === 'Escape') { closeDrawer(); return; }
+    if (event.key === 'Tab') {
+      const focusable = [...panel.querySelectorAll('button,input,select')].filter((item) => !item.closest('[hidden]'));
+      const first = focusable[0]; const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+  drawer.querySelector('form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    const values = new FormData(form);
+    if (values.get('website')) return;
+    const subject = encodeURIComponent(`M3ORA project enquiry — ${values.get('name')}`);
+    const body = encodeURIComponent([`Name: ${values.get('name')}`, `Email: ${values.get('email')}`, `Phone: ${values.get('phone') || 'Not provided'}`, `Service: ${values.get('service')}`, '', 'Project details: please reply to this email with your brief.'].join('\n'));
+    drawer.querySelector('.enquiry-drawer__status').textContent = 'Your email app should open with the enquiry ready. Send it there to contact M3ORA.';
+    window.location.href = `mailto:ankitstockvibe@gmail.com?subject=${subject}&body=${body}`;
+  });
+
+  const year = document.getElementById('copyrightYear');
+  if (year) year.textContent = new Date().getFullYear();
+
+  const scrollTop = document.getElementById('scrollTop');
+  if (scrollTop) {
+    window.addEventListener('scroll', () => scrollTop.classList.toggle('is-visible', window.scrollY > 600), { passive: true });
+    scrollTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' }));
+  }
 
 });
