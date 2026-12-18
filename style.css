@@ -1553,6 +1553,12 @@ body.reduce-motion .marquee__track { animation: none; }
   .services__item { gap: 16px; }
 }
 
+@media (max-width: 520px) {
+  .reels__grid { grid-template-columns:minmax(0,1fr); gap:32px; }
+  .reels .reel-card { grid-column:1/-1; }
+  .reels .reel-card__media { aspect-ratio:4/5; }
+}
+
 @media (max-width: 320px) {
   .hero__headline { font-size: 2.1rem; }
   .statement__headline { font-size: 1.6rem; }
