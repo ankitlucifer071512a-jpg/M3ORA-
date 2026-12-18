@@ -350,8 +350,18 @@
 .enquiry-drawer__submit:hover { background:var(--blue-deep); }
 .enquiry-drawer__honeypot { position:absolute!important; width:1px!important; height:1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; }
 body.has-enquiry-drawer { overflow:hidden; }
-@media(max-width:760px) { .portfolio-page .reel-card { flex-basis:min(78vw,350px); } }
-@media(max-width:520px) { .enquiry-drawer__panel { width:100%; padding:28px 20px; } .enquiry-drawer__close { top:15px; right:15px; } .enquiry-drawer__intro { margin-bottom:22px; } .portfolio-page .reel-card { flex-basis:84vw; } }
+@media(max-width:760px) { .portfolio-page .reel-card { flex-basis:calc(100vw - 2 * var(--gutter) - 4px); } }
+@media(max-width:520px) {
+  .enquiry-drawer__panel { width:100%; padding:28px 20px; }
+  .enquiry-drawer__close { top:15px; right:15px; }
+  .enquiry-drawer__intro { margin-bottom:22px; }
+  .portfolio-page .reel-card { flex-basis:calc(100vw - 2 * var(--gutter) - 4px); }
+  .quick-contact { right:16px; bottom:max(14px,env(safe-area-inset-bottom)); display:flex; flex-direction:row; gap:8px; }
+  .quick-contact__button { width:46px; height:46px; border-width:1px; }
+  .quick-contact__button svg { width:23px; height:23px; }
+  .quick-contact__button span { display:none; }
+  .scroll-top { right:calc(16px + 46px + 8px + 46px + 8px); bottom:max(14px,env(safe-area-inset-bottom)); width:46px; height:46px; }
+}
 @media(prefers-reduced-motion:reduce) { .enquiry-drawer__panel,.enquiry-drawer__backdrop,.portfolio-page .reels__grid { transition:none; scroll-behavior:auto; } }
 
 /* Keep the dark Why M3ORA section comfortably readable. */
