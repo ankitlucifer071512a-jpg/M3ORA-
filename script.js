@@ -841,6 +841,24 @@ document.addEventListener('DOMContentLoaded', () => {
     showreel.load();
   }
 
+  /* Persistent WhatsApp and call actions for quick contact. */
+  if (!document.getElementById('quickContact')) {
+    const quickContact = document.createElement('div');
+    quickContact.className = 'quick-contact';
+    quickContact.id = 'quickContact';
+    quickContact.setAttribute('aria-label', 'Quick contact options');
+    quickContact.innerHTML = `
+      <a class="quick-contact__button quick-contact__button--whatsapp" href="https://wa.me/918434959801?text=Hello%20M3ORA%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Chat with M3ORA on WhatsApp">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.25a12.1 12.1 0 0 0-10.4 18.3L4 28l6.7-1.7A12.1 12.1 0 1 0 16 3.25Z"/><path d="M11.1 9.4c-.3-.5-.6-.5-.9-.5h-.8c-.3 0-.7.2-.9.5-.3.4-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.3 3.8 5.8 5.1 2.9 1.1 3.5.8 4.2.8.6-.1 2-.8 2.3-1.6s.3-1.5.2-1.6c-.2-.2-.5-.3-1.3-.7-.7-.4-1.3-.7-1.5-.7-.2-.1-.4-.1-.6.2-.2.4-.6.8-.8 1-.1.2-.3.2-.7 0-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.8-2.2-2-2.6-.2-.4 0-.5.2-.7l.6-.6c.2-.2.3-.3.4-.5.1-.2.1-.4 0-.6s-.7-1.7-1-2.3Z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <a class="quick-contact__button quick-contact__button--call" href="tel:+918434959801" aria-label="Call M3ORA at 84349 59801">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5 9.7 3l2 4.5-2.1 1.8a15 15 0 0 0 5.1 5.1l1.8-2.1 4.5 2-.5 2.7a2 2 0 0 1-2 1.6A15.5 15.5 0 0 1 4.8 5.5a2 2 0 0 1 2.2-2Z"/></svg>
+        <span>Call 84349 59801</span>
+      </a>`;
+    document.body.append(quickContact);
+  }
+
   /* Quick enquiry drawer: prepares a real email draft without claiming server delivery. */
   const drawer = document.createElement('div');
   drawer.className = 'enquiry-drawer';
