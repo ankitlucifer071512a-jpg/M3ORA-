@@ -218,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* -----------------------------------------------------
      3b. HERO SHOWREEL VIDEO
-     Tries to load portfolio/m3ora-showreel.mp4. If it exists,
+     Loads the supplied portfolio/video/ankit_yt.mp4 showreel.
      the video is shown and the placeholder is hidden. If it
      doesn't exist (or fails to load), the placeholder stays
      visible and no broken video element is shown.
@@ -833,7 +833,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const showreel = document.getElementById('showreelVideo');
-  const showreelSource = 'portfolio/video/m3ora-showreel.mp4';
+  const showreelSource = 'portfolio/video/ankit_yt.mp4';
   if (showreel) {
     showreel.addEventListener('loadeddata', () => showreel.closest('.showreel__stage').classList.add('has-video'));
     showreel.addEventListener('error', () => showreel.closest('.showreel__stage').classList.remove('has-video'));
