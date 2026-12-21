@@ -633,8 +633,13 @@
         <div class="client-feedback__intro">
           <p class="section-head__eyebrow">Client feedback</p>
           <h2 id="feedbackTitle">Good work grows through <span>good collaboration.</span></h2>
-          <p>Every project is a partnership. Tell us how the experience felt, what worked well, and where we can make the next one even better.</p>
+          <p>Every project is a partnership. Share what it was like to work with M3ORA and help future clients choose with confidence.</p>
           <div class="client-feedback__promise"><span aria-hidden="true">&#10003;</span><p>Your feedback helps M3ORA keep creating thoughtful, dependable work.</p></div>
+          <div class="review-wall" id="reviewWall" aria-live="polite" aria-label="Recent client ratings">
+            <div class="review-wall__heading"><div><p class="feedback-card__eyebrow">Real voices, real projects</p><h3>Kind words from our clients</h3></div><div class="review-wall__controls"><button type="button" id="reviewPrev" aria-label="Previous review">&#8592;</button><button type="button" id="reviewNext" aria-label="Next review">&#8594;</button></div></div>
+            <div class="review-wall__stage" id="reviewStage"><p class="review-wall__empty">Your review could be the first one here. Share your experience with M3ORA.</p></div>
+            <p class="review-wall__position" id="reviewPosition">Loading client reviews</p>
+          </div>
         </div>
         <form class="feedback-card" id="clientFeedbackForm">
           <p class="feedback-card__eyebrow">Share your experience</p>
@@ -650,9 +655,10 @@
           <label>Project or service <span>(optional)</span><input name="project" placeholder="For example, brand identity or video editing"></label>
           <label>Your feedback <span>(optional)</span><textarea name="feedback" rows="3" placeholder="What stood out about working together?"></textarea></label>
           <input type="hidden" name="rating" value="">
-          <p class="feedback-card__status" id="feedbackStatus" aria-live="polite">Your email app will open with your rating and feedback ready to send.</p>
+          <label class="feedback-card__consent"><input type="checkbox" name="publicApproval" required><span>I agree to show my rating and feedback publicly on the M3ORA website.</span></label>
+          <p class="feedback-card__status" id="feedbackStatus" aria-live="polite">Your review will appear on the website after you submit it.</p>
           <button class="btn btn--primary feedback-card__submit" type="submit">Send Your Rating <span aria-hidden="true">&#8599;</span></button>
-          <small class="feedback-card__note">Ratings are shared publicly only with your approval.</small>
+          <small class="feedback-card__note">Please don’t include private or sensitive information.</small>
         </form>
       </div>
     </section>
@@ -755,6 +761,7 @@
 
   <button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>
 
+  <script src="supabase-config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

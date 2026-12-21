@@ -846,6 +846,91 @@ document.addEventListener('DOMContentLoaded', () => {
   if (feedbackForm) {
     const ratingField = feedbackForm.elements.rating;
     const ratingButtons = [...feedbackForm.querySelectorAll('[data-rating]')];
+    const status = document.getElementById('feedbackStatus');
+    const reviewStage = document.getElementById('reviewStage');
+    const reviewPosition = document.getElementById('reviewPosition');
+    const supabase = window.M3ORA_SUPABASE || {};
+    let reviews = [];
+    let activeReview = 0;
+    let reviewTimer;
+
+    const showReview = (index) => {
+      if (!reviewStage || !reviews.length) return;
+      activeReview = (index + reviews.length) % reviews.length;
+      const review = reviews[activeReview];
+      const card = document.createElement('article');
+      card.className = 'review-card';
+      const top = document.createElement('div');
+      top.className = 'review-card__top';
+      const stars = document.createElement('span');
+      stars.className = 'review-card__rating';
+      stars.setAttribute('aria-label', `${review.rating} out of 5 stars`);
+      stars.textContent = `${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}`;
+      const count = document.createElement('span');
+      count.className = 'review-card__count';
+      count.textContent = `${String(activeReview + 1).padStart(2, '0')} / ${String(reviews.length).padStart(2, '0')}`;
+      top.append(stars, count);
+      card.append(top);
+      if (review.feedback) {
+        const quote = document.createElement('p');
+        quote.className = 'review-card__quote';
+        quote.textContent = `“${review.feedback}”`;
+        card.append(quote);
+      } else {
+        const quote = document.createElement('p');
+        quote.className = 'review-card__quote';
+        quote.textContent = 'A client rated their M3ORA experience.';
+        card.append(quote);
+      }
+      const person = document.createElement('div');
+      person.className = 'review-card__person';
+      const avatar = document.createElement('span');
+      avatar.className = 'review-card__avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = (review.name || 'M').trim().slice(0, 1).toUpperCase();
+      const details = document.createElement('div');
+      const name = document.createElement('p');
+      name.className = 'review-card__name';
+      name.textContent = review.name || 'M3ORA Client';
+      details.append(name);
+      if (review.project) {
+        const project = document.createElement('p');
+        project.className = 'review-card__project';
+        project.textContent = review.project;
+        details.append(project);
+      }
+      person.append(avatar, details);
+      card.append(person);
+      reviewStage.replaceChildren(card);
+      if (reviewPosition) reviewPosition.textContent = `Client story ${activeReview + 1} of ${reviews.length}`;
+    };
+
+    const loadReviews = async () => {
+      if (!supabase.url || !supabase.anonKey || supabase.url.includes('YOUR_')) {
+        if (reviewPosition) reviewPosition.textContent = 'Connect Supabase to load client reviews';
+        return;
+      }
+      try {
+        const endpoint = `${supabase.url.replace(/\/$/, '')}/rest/v1/m3ora_reviews?select=id,rating,name,project,feedback,created_at&public_approval=eq.true&order=created_at.desc&limit=30`;
+        const response = await fetch(endpoint, { headers: { apikey: supabase.anonKey, Authorization: `Bearer ${supabase.anonKey}` } });
+        if (!response.ok) throw new Error(`Review loading failed (${response.status})`);
+        reviews = await response.json();
+        if (!reviews.length) {
+          if (reviewPosition) reviewPosition.textContent = 'Be the first to share a client story';
+          return;
+        }
+        showReview(0);
+        if (reviews.length > 1) reviewTimer = window.setInterval(() => showReview(activeReview + 1), 6500);
+      } catch (error) {
+        console.error('Could not load M3ORA reviews:', error);
+        if (reviewPosition) reviewPosition.textContent = 'Client reviews are temporarily unavailable';
+      }
+    };
+
+    document.getElementById('reviewPrev')?.addEventListener('click', () => showReview(activeReview - 1));
+    document.getElementById('reviewNext')?.addEventListener('click', () => showReview(activeReview + 1));
+    loadReviews();
+
     ratingButtons.forEach((button) => button.addEventListener('click', () => {
       const rating = Number(button.dataset.rating);
       ratingField.value = String(rating);
@@ -854,26 +939,58 @@ document.addEventListener('DOMContentLoaded', () => {
         star.classList.toggle('is-selected', selected);
         star.setAttribute('aria-pressed', String(Number(star.dataset.rating) === rating));
       });
-      document.getElementById('feedbackStatus').textContent = `${rating} out of 5 stars selected. Add a note if you'd like, then send your rating.`;
+      status.textContent = `${rating} out of 5 stars selected. Add a note if you'd like, then send your rating.`;
     }));
     feedbackForm.addEventListener('submit', (event) => {
       event.preventDefault();
       const rating = Number(ratingField.value);
-      const status = document.getElementById('feedbackStatus');
       if (!rating || rating < 1 || rating > 5) {
         status.textContent = 'Please choose a star rating before sending your feedback.';
         ratingButtons[0].focus();
         return;
       }
       const values = new FormData(feedbackForm);
-      const subject = encodeURIComponent(`M3ORA client feedback — ${rating}/5 stars`);
-      const body = encodeURIComponent([
-        `Rating: ${rating}/5 stars`, `Name: ${values.get('name') || 'Not provided'}`,
-        `Project or service: ${values.get('project') || 'Not provided'}`, '',
-        'Feedback:', values.get('feedback') || 'No written feedback provided.'
-      ].join('\n'));
-      status.textContent = 'Your email app should open with your rating ready. Send it there to share your feedback with M3ORA.';
-      window.location.href = `mailto:ankitstockvibe@gmail.com?subject=${subject}&body=${body}`;
+      if (!values.get('publicApproval')) {
+        status.textContent = 'Please approve public display of your review before submitting.';
+        feedbackForm.elements.publicApproval.focus();
+        return;
+      }
+      if (!supabase.url || !supabase.anonKey || supabase.url.includes('YOUR_')) {
+        status.textContent = 'Supabase is not connected yet. Add the project URL and anon key to supabase-config.js.';
+        return;
+      }
+      const submitButton = feedbackForm.querySelector('[type="submit"]');
+      submitButton.disabled = true;
+      status.textContent = 'Sending your rating…';
+      const review = {
+        rating,
+        name: String(values.get('name') || '').trim().slice(0, 80) || 'M3ORA Client',
+        project: String(values.get('project') || '').trim().slice(0, 100),
+        feedback: String(values.get('feedback') || '').trim().slice(0, 1000),
+        public_approval: true
+      };
+      fetch(`${supabase.url.replace(/\/$/, '')}/rest/v1/m3ora_reviews`, {
+        method: 'POST',
+        headers: { apikey: supabase.anonKey, Authorization: `Bearer ${supabase.anonKey}`, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+        body: JSON.stringify(review)
+      }).then((response) => {
+        if (!response.ok) throw new Error(`Review submission failed (${response.status})`);
+        return response.json();
+      }).then((saved) => {
+        reviews.unshift(saved[0] || review);
+        showReview(0);
+        feedbackForm.reset();
+        ratingField.value = '';
+        ratingButtons.forEach((star) => { star.classList.remove('is-selected'); star.setAttribute('aria-pressed', 'false'); });
+        status.textContent = 'Thanks for sharing your experience. Your review is now showing on the M3ORA website.';
+        if (reviews.length > 1) {
+          window.clearInterval(reviewTimer);
+          reviewTimer = window.setInterval(() => showReview(activeReview + 1), 6500);
+        }
+      }).catch((error) => {
+        console.error('Could not submit M3ORA review:', error);
+        status.textContent = 'We could not save your review right now. Please try again in a moment.';
+      }).finally(() => { submitButton.disabled = false; });
     });
   }
 
