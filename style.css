@@ -1601,3 +1601,7 @@ body.reduce-motion .marquee__track { animation: none; }
 .services__item > div:not(.services__content) {
     display: none !important;
 }
+
+/* Service page project visuals */
+.service-detail .about-visual { min-height:0; aspect-ratio:16/10; overflow:hidden; }
+.service-detail .about-visual img { display:block; width:100%; height:100%; object-fit:contain; border-radius:inherit; }
