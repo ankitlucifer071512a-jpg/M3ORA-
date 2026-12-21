@@ -1,9 +1,9 @@
 /* Lightweight page behavior for the framework-free M3ORA site. */
 document.addEventListener('DOMContentLoaded', () => {
-  const projectSlugs = ['eyewear-brand', 'tvs', 'chanakya-ias', 'logo-card-creative', 'clothing-fashion', 'medbell'];
+  const projectSlugs = ['eyewear-brand', 'tvs', 'chanakya-ias', 'logo-card-creative', 'clothing-fashion', 'medbell', 'medbell-3d-promo', 'ward-duty-motion-graphics'];
   const projects = window.M3ORA_PROJECTS || [];
   const projectCategories = [
-    ['branding', 'video'], ['video'], ['video'], ['branding', 'video'], ['video'], ['video']
+    ['branding', 'video'], ['video'], ['video'], ['branding', 'video'], ['video'], ['video'], ['3d', 'video'], ['motion', 'video']
   ];
 
   const make = (tag, className, value) => {
@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const detailRows = {
         'Client / Brand': project.details['Client / Brand'] || 'Not supplied',
         'Industry': project.details.Industry || 'Not supplied',
-        'Services': project.category,
+        'Services': project.details.Services || project.category,
         'Market': project.details.Market || 'Not supplied',
         'Project type': project.details['Project Type'] || 'Not supplied',
         'Completion date': project.completionDate || 'Not supplied'

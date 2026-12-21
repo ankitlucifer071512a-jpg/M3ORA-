@@ -374,6 +374,51 @@ document.addEventListener('DOMContentLoaded', () => {
 
     work:
       'The video focuses on presenting the MedBell app and communicating its healthcare-related purpose through visual storytelling. The editing was structured to make the product easy to understand while maintaining a clean, accessible and professional presentation suitable for digital audiences.'
+  },
+
+  {
+    name: 'MedBell – 3D Animated Promotional Video',
+    category: 'Healthcare / 3D Animation / Video Editing',
+    video: 'portfolio/video/3d_medbell_.mp4',
+
+    intro:
+      'A creative 3D animated promotional video for MedBell, a healthcare application designed to make everyday health management easier. The film brings medicine reminders, health tracking and family connectivity to life through engaging 3D visuals and clear storytelling.',
+
+    details: {
+      'Client / Brand': 'MedBell',
+      'Industry': 'Healthcare & Technology',
+      'Services': '3D Animation / Video Editing',
+      'Market': 'India',
+      'Project Type': '3D Animated Promotional Video',
+      'Creative Challenge': 'Communicate healthcare features in a simple, engaging and visually appealing way while keeping the presentation friendly and professional.',
+      'Final Outcome': 'A product-focused 3D promotional film that introduces MedBell’s everyday health tools in a clear, approachable format.'
+    },
+
+    work:
+      'We combined realistic 3D elements, smooth animation and product-focused visuals with a concise story. Each moment helps viewers understand how reminders, health tracking and family connectivity can support everyday care, while the friendly visual tone keeps the technology approachable.'
+  },
+
+  {
+    name: 'Book Promotion – Ward Duty',
+    category: 'Books & Education / Motion Graphics / Video Editing',
+    video: 'portfolio/video/motiongraphic.video.mp4',
+
+    intro:
+      'A dynamic motion graphics promotional video created for an Indian bookstore. The film presents the featured book “Ward Duty” through expressive typography, animated elements and creative transitions that draw attention to its educational content.',
+
+    details: {
+      'Client / Brand': 'Indian Bookstore',
+      'Industry': 'Books & Education',
+      'Services': 'Motion Graphics / Video Editing',
+      'Market': 'India',
+      'Project Type': 'Book Promotional Video',
+      'Featured Book': 'Ward Duty',
+      'Creative Challenge': 'Present the book attractively, communicate its educational value and keep the promotional content visually engaging.',
+      'Final Outcome': 'A lively book promotion that combines clear subject cues with animated type and transitions to hold attention.'
+    },
+
+    work:
+      'We built the promotion around creative typography, smooth transitions and animated text, using carefully composed frames to keep the book and its educational themes in focus. The motion language adds energy while making the information easy to follow.'
   }
 ];
   /* -----------------------------------------------------
