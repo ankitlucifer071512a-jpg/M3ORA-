@@ -111,6 +111,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (isVideo && videoUrl) {
+      const video = make('video');
+      video.src = videoUrl;
+      video.poster = posterUrl;
+      video.preload = 'none';
+      video.playsInline = true;
+      video.muted = true;
+      video.loop = true;
+      video.autoplay = true;
+      video.controls = true;
+      video.setAttribute('aria-label', `${typeLabel} from M3ORA Instagram`);
+      video.addEventListener('loadeddata', () => { if (image) image.hidden = true; });
+      video.addEventListener('play', () => media.classList.add('is-playing'));
+      video.addEventListener('pause', () => media.classList.remove('is-playing'));
+      media.prepend(video);
       const play = make('button', 'instagram-card__play', '▶');
       play.type = 'button';
       play.setAttribute('aria-label', `Play ${typeLabel.toLowerCase()}`);
@@ -163,6 +177,15 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     track.replaceChildren(...unique.slice(0, 12).map(createCard));
+    if ('IntersectionObserver' in window) {
+      const videoObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        const video = entry.target.querySelector('video');
+        if (!video) return;
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      }), { threshold: .35 });
+      track.querySelectorAll('.instagram-card video').forEach((video) => videoObserver.observe(video.closest('.instagram-card')));
+    } else track.querySelectorAll('.instagram-card video').forEach((video) => video.play().catch(() => {}));
     status.textContent = stale ? 'Showing the last synchronized posts while Instagram is temporarily unavailable.' : `Showing ${Math.min(unique.length, 12)} recent Instagram posts.`;
     try { localStorage.setItem(cacheKey, JSON.stringify({ posts: unique.slice(0, 12), updatedAt: payload.updatedAt || new Date().toISOString() })); } catch (_) { /* Storage may be unavailable in private browsing. */ }
   };

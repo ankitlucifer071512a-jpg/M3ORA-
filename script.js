@@ -193,12 +193,41 @@ document.addEventListener('DOMContentLoaded', () => {
   /* -----------------------------------------------------
      3. SCROLL REVEAL (IntersectionObserver)
   ----------------------------------------------------- */
+  if (!prefersReducedMotion) {
+    document.querySelectorAll('main h1, main h2, main h3').forEach((heading) => {
+      if (heading.children.length || heading.classList.contains('reveal-line')) return;
+      const label = heading.textContent.trim();
+      if (!label) return;
+      heading.classList.add('kinetic-heading', 'reveal-up');
+      heading.setAttribute('aria-label', heading.getAttribute('aria-label') || label);
+      heading.replaceChildren();
+      let characterIndex = 0;
+      label.split(/(\s+)/).forEach((part) => {
+        if (/^\s+$/.test(part)) { heading.append(document.createTextNode(part)); return; }
+        const word = document.createElement('span');
+        word.className = 'kinetic-heading__word';
+        word.setAttribute('aria-hidden', 'true');
+        Array.from(part).forEach((character) => {
+          const letter = document.createElement('span');
+          letter.className = 'kinetic-heading__char';
+          letter.textContent = character;
+          letter.style.transitionDelay = `${Math.min(characterIndex * 11, 650)}ms`;
+          characterIndex += 1;
+          word.append(letter);
+        });
+        heading.append(word);
+      });
+    });
+  }
+
   const staggerTargets = document.querySelectorAll('.page-section__heading, .about-split > div, .contact-grid > *, .page-grid > .page-card, .team-card, .service-detail, .search-service-card, .service-offering-grid > article, .service-approach-grid > article');
   staggerTargets.forEach((element, index) => {
     element.classList.add('reveal-up');
     element.style.transitionDelay = `${(index % 4) * 55}ms`;
   });
   const revealTargets = document.querySelectorAll('.reveal-up, .reveal-line, .reveal-word');
+  const imageTargets = prefersReducedMotion ? [] : Array.from(document.querySelectorAll('main img:not(.reel-card__avatar)'));
+  imageTargets.forEach((image) => image.classList.add('motion-image'));
 
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
     const revealObserver = new IntersectionObserver(
@@ -214,8 +243,69 @@ document.addEventListener('DOMContentLoaded', () => {
     );
 
     revealTargets.forEach((el) => revealObserver.observe(el));
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-image-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+    imageTargets.forEach((image) => imageObserver.observe(image));
   } else {
     revealTargets.forEach((el) => el.classList.add('is-visible'));
+    imageTargets.forEach((image) => image.classList.add('is-image-visible'));
+  }
+
+  if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const interactiveCards = document.querySelectorAll('main .page-card, main .reel-card, main .team-card, main .industry-card, main .search-service-card');
+    interactiveCards.forEach((card) => {
+      card.classList.add('motion-tilt');
+      card.addEventListener('pointermove', (event) => {
+        const bounds = card.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        card.style.setProperty('--motion-tilt-x', `${(-y * 3.2).toFixed(2)}deg`);
+        card.style.setProperty('--motion-tilt-y', `${(x * 3.2).toFixed(2)}deg`);
+        card.style.setProperty('--motion-lift', '-2px');
+      }, { passive: true });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--motion-tilt-x', '0deg');
+        card.style.setProperty('--motion-tilt-y', '0deg');
+        card.style.setProperty('--motion-lift', '0px');
+      });
+    });
+
+    const magneticTargets = document.querySelectorAll('.btn, .navbar__cta, .footer__talk');
+    magneticTargets.forEach((target) => {
+      target.classList.add('motion-magnetic');
+      target.addEventListener('pointermove', (event) => {
+        const bounds = target.getBoundingClientRect();
+        const x = (event.clientX - bounds.left - bounds.width / 2) * 0.08;
+        const y = (event.clientY - bounds.top - bounds.height / 2) * 0.08;
+        target.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+      }, { passive: true });
+      target.addEventListener('pointerleave', () => { target.style.translate = '0 0'; });
+      target.addEventListener('blur', () => { target.style.translate = '0 0'; });
+    });
+
+    const parallaxImage = document.querySelector('.hero__marketing');
+    let parallaxFrame = 0;
+    const updateParallax = () => {
+      parallaxFrame = 0;
+      if (!parallaxImage) return;
+      const heroBounds = parallaxImage.closest('.hero')?.getBoundingClientRect();
+      if (!heroBounds || heroBounds.bottom < 0 || heroBounds.top > window.innerHeight) return;
+      const progress = (window.innerHeight - heroBounds.top) / (window.innerHeight + heroBounds.height);
+      parallaxImage.style.setProperty('--motion-parallax-y', `${((progress - 0.5) * 16).toFixed(1)}px`);
+    };
+    const requestParallax = () => { if (!parallaxFrame) parallaxFrame = requestAnimationFrame(updateParallax); };
+    window.addEventListener('scroll', requestParallax, { passive: true });
+    window.addEventListener('pagehide', () => {
+      window.removeEventListener('scroll', requestParallax);
+      if (parallaxFrame) cancelAnimationFrame(parallaxFrame);
+    }, { once: true });
+    requestParallax();
   }
 
   /* Stagger reveal-word children slightly for the brand statement */
@@ -522,7 +612,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.M3ORA_PROJECTS = PROJECTS;
 
   /* -----------------------------------------------------
-     3e. PORTFOLIO VIDEO PLAY/PAUSE (tap/click to play — no autoplay)
+     3e. PORTFOLIO VIDEO PLAY/PAUSE (muted autoplay in view)
   ----------------------------------------------------- */
   document.querySelectorAll('.reel-card__media').forEach((media) => {
     const video = media.querySelector('video');
@@ -549,13 +639,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const togglePlay = () => {
       if (video.paused) {
-        // Pause any other reel currently playing, Instagram-style single playback
-        document.querySelectorAll('.reel-card__media video').forEach((v) => {
-          if (v !== video && !v.paused) {
-            v.pause();
-            v.closest('.reel-card__media').classList.remove('is-playing');
-          }
-        });
         video.play().catch(() => {});
         media.classList.add('is-playing');
       } else {
@@ -575,7 +658,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const video = entry.target.querySelector('video');
       if (!video) return;
       if (entry.isIntersecting) {
-        document.querySelectorAll('.reel-card__media video').forEach((other) => { if (other !== video) other.pause(); });
         video.play().catch(() => {});
       }
       else video.pause();
@@ -634,6 +716,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     caseModalVideo.src = project.video;
+    caseModalVideo.muted = true;
+    caseModalVideo.loop = true;
+    caseModalVideo.playsInline = true;
+    caseModalVideo.play().catch(() => {});
 
     caseModal.classList.add('is-open');
     caseModal.setAttribute('aria-hidden', 'false');

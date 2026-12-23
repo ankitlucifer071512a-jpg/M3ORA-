@@ -223,6 +223,31 @@ body::before {
   filter: blur(0);
 }
 
+.kinetic-heading { perspective:800px; }
+.kinetic-heading__word { display:inline-block; white-space:pre; }
+.kinetic-heading__char { display:inline-block; opacity:0; transform:translate3d(0,.34em,0) rotateX(-28deg); transform-origin:50% 100%; transition:opacity .52s var(--ease),transform .62s var(--ease); }
+.kinetic-heading.is-visible .kinetic-heading__char { opacity:1; transform:translate3d(0,0,0) rotateX(0); }
+
+.motion-image { clip-path:none; }
+.motion-image.is-image-visible { animation:motion-image-reveal .72s var(--ease) both; }
+@keyframes motion-image-reveal { from { clip-path:inset(0 0 8% 0); opacity:.82; transform:translateY(8px); } to { clip-path:inset(0); opacity:1; transform:translateY(0); } }
+.team-card__image .motion-image.is-image-visible:hover,.blog-card__visual .motion-image.is-image-visible:hover,.about-visual .motion-image.is-image-visible:hover,.instagram-card__media .motion-image.is-image-visible:hover { transform:scale(1.018); }
+
+.motion-tilt { transform:perspective(900px) rotateX(var(--motion-tilt-x,0deg)) rotateY(var(--motion-tilt-y,0deg)) translateY(var(--motion-lift,0px)); transform-style:preserve-3d; transition:transform .38s var(--ease); will-change:transform; }
+.motion-tilt:focus-within { --motion-lift:-3px; }
+.motion-magnetic { transition:translate .26s var(--ease); }
+.hero__marketing { translate:0 var(--motion-parallax-y,0px); will-change:translate; }
+
+@keyframes accordion-content-in { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+.why__accordion details[open] > p { animation:accordion-content-in .34s var(--ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-heading__char { opacity:1; transform:none; }
+  .motion-image { clip-path:none; }
+  .motion-tilt { transform:none; will-change:auto; }
+  .motion-magnetic,.hero__marketing { translate:none; will-change:auto; }
+}
+
 /* -----------------------------------------------------
    3. CUSTOM CURSOR (disabled on touch via .no-cursor on body)
 ----------------------------------------------------- */
@@ -590,10 +615,7 @@ body.no-cursor .cursor-ring {
   gap: clamp(16px, 2vw, 28px);
 }
 
-.reel-card { grid-column: span 2; transition:transform var(--dur-med) var(--ease),box-shadow var(--dur-med) var(--ease); }
-.reel-card:hover,.reel-card:focus-within { transform:translateY(-4px); box-shadow:0 18px 38px rgba(36,41,42,.14); }
-.reel-card__name { transition:color var(--dur-fast) var(--ease); }
-.reel-card:hover .reel-card__name,.reel-card:focus-within .reel-card__name { color:var(--blue); }
+.reel-card { grid-column: span 2; }
 
 .reel-card__media {
   position: relative;

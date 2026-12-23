@@ -21,7 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const video = entry.target.querySelector('video');
         if (!video) return;
         if (entry.isIntersecting) {
-          grid.querySelectorAll('video').forEach((other) => { if (other !== video) other.pause(); });
           if (!video.hasAttribute('src')) { video.src = video.dataset.src; video.load(); }
           video.play().catch(() => {});
         } else video.pause();
@@ -153,7 +152,13 @@ document.addEventListener('DOMContentLoaded', () => {
       document.title = `${project.name} | M3ORA Case Study`;
       projectTitle.textContent = project.name;
       document.getElementById('projectIntro').textContent = project.intro;
-      document.getElementById('projectVideo').src = project.video;
+      const projectVideo = document.getElementById('projectVideo');
+      projectVideo.src = project.video;
+      projectVideo.muted = true;
+      projectVideo.loop = true;
+      projectVideo.playsInline = true;
+      projectVideo.autoplay = true;
+      projectVideo.play().catch(() => {});
       document.getElementById('projectWork').textContent = project.work;
       document.getElementById('projectChallenge').textContent = project.details['Creative Challenge'] || 'A separate project challenge statement has not been supplied.';
       document.getElementById('projectOutcomeNote').textContent = project.details['Final Outcome'] || 'Outcome details or performance measures have not been supplied.';
