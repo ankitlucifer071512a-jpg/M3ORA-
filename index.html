@@ -383,10 +383,20 @@
           <span class="services__name">Digital Content</span>
           <span class="services__arrow" aria-hidden="true">→</span>
         </li>
+        <li class="services__item services__item--featured reveal-up" data-visual="1" data-service="12" role="button" tabindex="0" aria-label="Answer Engine Optimization, AEO">
+          <span class="services__index">13</span>
+          <span class="services__name">Answer Engine Optimization <small>(AEO)</small></span>
+          <span class="services__arrow" aria-hidden="true">&#8599;</span>
+        </li>
+        <li class="services__item services__item--featured reveal-up" data-visual="2" data-service="13" role="button" tabindex="0" aria-label="Generative Engine Optimization, GEO">
+          <span class="services__index">14</span>
+          <span class="services__name">Generative Engine Optimization <small>(GEO)</small></span>
+          <span class="services__arrow" aria-hidden="true">&#8599;</span>
+        </li>
       </ul>
 
       <div class="services__preview" id="servicesPreview" aria-hidden="true"></div>
-      <div class="page-actions home-section-actions"><a class="btn btn--outline" href="services.html">Explore All Services</a></div>
+      <div class="page-actions home-section-actions"><a class="btn btn--outline" href="services.html">View All Services</a></div>
     </section>
 
     <!-- Service detail overlay — content is populated dynamically by
@@ -628,6 +638,32 @@
       </div>
     </section>
 
+    <section class="instagram-feed" id="instagram" aria-labelledby="instagramTitle">
+      <div class="instagram-feed__inner">
+        <div class="instagram-feed__top">
+          <div class="instagram-feed__heading">
+            <p class="section-head__eyebrow">Studio updates</p>
+            <h2 class="section-head__title" id="instagramTitle">LATEST FROM INSTAGRAM</h2>
+            <p class="instagram-feed__intro">Fresh ideas, creative work and a little inspiration from our studio.</p>
+            <a class="instagram-feed__handle" href="https://www.instagram.com/m3ora_creative_studio/" target="_blank" rel="noopener noreferrer" aria-label="Visit M3ORA Creative Studio on Instagram">@m3ora_creative_studio</a>
+          </div>
+          <div class="instagram-feed__actions">
+            <a class="instagram-follow" href="https://www.instagram.com/m3ora_creative_studio/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r="1" class="instagram-follow__dot"></circle></svg>Follow on Instagram <span aria-hidden="true">&#8599;</span></a>
+            <div class="instagram-carousel__controls" aria-label="Instagram feed controls"><button type="button" id="instagramPrev" aria-label="Previous Instagram posts">&#8592;</button><button type="button" id="instagramNext" aria-label="Next Instagram posts">&#8594;</button></div>
+          </div>
+        </div>
+        <div class="instagram-carousel" id="instagramCarousel" aria-label="Latest Instagram posts" tabindex="0">
+          <div class="instagram-carousel__track" id="instagramTrack" aria-live="polite">
+            <article class="instagram-card instagram-card--skeleton" aria-hidden="true"><div class="instagram-card__media"></div><div class="instagram-card__copy"><i></i><i></i></div></article>
+            <article class="instagram-card instagram-card--skeleton" aria-hidden="true"><div class="instagram-card__media"></div><div class="instagram-card__copy"><i></i><i></i></div></article>
+            <article class="instagram-card instagram-card--skeleton" aria-hidden="true"><div class="instagram-card__media"></div><div class="instagram-card__copy"><i></i><i></i></div></article>
+            <article class="instagram-card instagram-card--skeleton" aria-hidden="true"><div class="instagram-card__media"></div><div class="instagram-card__copy"><i></i><i></i></div></article>
+          </div>
+        </div>
+        <p class="instagram-feed__status" id="instagramStatus" aria-live="polite">Loading recent studio posts…</p>
+      </div>
+    </section>
+
     <section class="client-feedback" id="testimonials" aria-labelledby="feedbackTitle">
       <div class="client-feedback__inner">
         <div class="client-feedback__intro">
@@ -691,7 +727,7 @@
         <label>Email address<input name="email" type="email" autocomplete="email" required></label>
         <label>Phone number <span>(optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
         <label>Company / brand<input name="company" autocomplete="organization"></label>
-        <label>Service required<select name="service"><option value="">Choose a service</option><option>Branding &amp; Graphic Design</option><option>2D Animation</option><option>3D Animation</option><option>Motion Graphics</option><option>Video Production &amp; Editing</option><option>UI/UX Design</option><option>Multiple Services</option><option>Other</option></select></label>
+        <label>Service required<select name="service"><option value="">Choose a service</option><option>Branding &amp; Graphic Design</option><option>2D Animation</option><option>3D Animation</option><option>Motion Graphics</option><option>Video Production &amp; Editing</option><option>UI/UX Design</option><option>Answer Engine Optimization (AEO)</option><option>Generative Engine Optimization (GEO)</option><option>Multiple Services</option><option>Other</option></select></label>
         <label>Project budget <span>(optional)</span><input name="budget" placeholder="Your estimate or 'to be discussed'"></label>
         <label>Project timeline<input name="timeline" placeholder="Flexible / target date"></label>
         <label class="enquiry__wide">Tell us about your project<textarea name="message" rows="4" required></textarea></label>
@@ -747,7 +783,7 @@
           </div>
         </div>
         <nav class="footer__column" aria-label="Explore"><h2 class="footer__heading">Explore</h2><a href="index.html">Home</a><a href="work.html">Work</a><a href="about.html">About</a><a href="services.html">Services</a><a href="industries.html">Industries</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav>
-        <nav class="footer__column footer__column--services" aria-label="What we do"><h2 class="footer__heading">What We Do</h2><a href="services.html#brand-identity">Branding &amp; Graphic Design</a><a href="services.html#animation-2d">2D Animation</a><a href="services.html#animation-3d">3D Animation &amp; Visualization</a><a href="services.html#motion-graphics">Motion Graphics</a><a href="services.html#video-production">Video Production &amp; Editing</a><a href="services.html#digital-design">UI/UX &amp; Digital Design</a><a href="services.html#digital-marketing">Digital Marketing</a><a href="services.html#seo">SEO</a><a href="services.html#social-media-marketing">Social Media Marketing</a><a href="services.html#paid-ads">Google &amp; Meta Ads</a><a href="services.html#website-development">Website Development</a><a href="services.html#custom-software">Custom Software</a><a href="services.html#ai-solutions">AI Solutions</a></nav>
+        <nav class="footer__column footer__column--services" aria-label="What we do"><h2 class="footer__heading">What We Do</h2><a href="services.html#brand-identity">Branding &amp; Graphic Design</a><a href="services.html#animation-2d">2D Animation</a><a href="services.html#animation-3d">3D Animation &amp; Visualization</a><a href="services.html#motion-graphics">Motion Graphics</a><a href="services.html#video-production">Video Production &amp; Editing</a><a href="services.html#digital-design">UI/UX &amp; Digital Design</a><a href="services.html#digital-marketing">Digital Marketing</a><a href="services.html#seo">SEO</a><a href="services/answer-engine-optimization/">Answer Engine Optimization</a><a href="services/generative-engine-optimization/">Generative Engine Optimization</a><a href="services.html#social-media-marketing">Social Media Marketing</a><a href="services.html#paid-ads">Google &amp; Meta Ads</a><a href="services.html#website-development">Website Development</a><a href="services.html#custom-software">Custom Software</a><a href="services.html#ai-solutions">AI Solutions</a></nav>
         <div class="footer__connect"><h2 class="footer__heading">Let's Connect</h2>
           <div class="footer__contact-item"><span class="footer__contact-icon" aria-hidden="true">&#9993;</span><div><span class="footer__eyebrow">Email us</span><a href="mailto:ankitstockvibe@gmail.com">ankitstockvibe@gmail.com</a></div></div>
           <div class="footer__contact-item"><span class="footer__contact-icon" aria-hidden="true">&#9742;</span><div><span class="footer__eyebrow">Call us</span><a href="tel:+918434959801">84349 59801</a><a href="tel:+919508544535">95085 44535</a><a href="tel:+918873181698">88731 81698</a></div></div>
@@ -763,5 +799,7 @@
 
   <script src="supabase-config.js"></script>
   <script src="script.js"></script>
+  <script src="instagram-config.js"></script>
+  <script src="instagram-feed.js"></script>
 </body>
 </html>

@@ -58,22 +58,26 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   /* Expand the shared Services and Industries navigation on every page. */
+  const nestedPagePrefix = window.location.pathname.includes('/services/') ? '../../' : '';
+  const pageHref = (path) => `${nestedPagePrefix}${path}`;
   const navServiceLinks = [
     ['Services Overview', 'services.html'],
-    ['Branding & Identity', 'services.html#brand-identity'],
-    ['Digital Marketing', 'services.html#digital-marketing'],
-    ['SEO', 'services.html#seo'],
-    ['Social Media Marketing', 'services.html#social-media-marketing'],
-    ['Google & Meta Ads', 'services.html#paid-ads'],
-    ['Website Development', 'services.html#website-development'],
-    ['Custom Software', 'services.html#custom-software'],
-    ['AI Solutions', 'services.html#ai-solutions'],
-    ['2D Animation', 'services.html#animation-2d'],
-    ['3D Animation & Visualization', 'services.html#animation-3d'],
-    ['Motion Graphics', 'services.html#motion-graphics'],
-    ['Video Production & Editing', 'services.html#video-production'],
-    ['UI/UX & Digital Design', 'services.html#digital-design']
-  ];
+    ['Branding & Identity', 'services/branding-identity/'],
+    ['Digital Marketing', 'services/digital-marketing/'],
+    ['SEO', 'services/seo/'],
+    ['Social Media Marketing', 'services/social-media-marketing/'],
+    ['Google & Meta Ads', 'services/google-meta-ads/'],
+    ['Website Development', 'services/website-development/'],
+    ['Custom Software', 'services/custom-software/'],
+    ['AI Solutions', 'services/ai-solutions/'],
+    ['2D Animation', 'services/2d-animation/'],
+    ['3D Animation & Visualization', 'services/3d-animation-visualization/'],
+    ['Motion Graphics', 'services/motion-graphics/'],
+    ['Video Production & Editing', 'services/video-production-editing/'],
+    ['UI/UX & Digital Design', 'services/ui-ux-digital-design/'],
+    ['Answer Engine Optimization (AEO)', 'services/answer-engine-optimization/'],
+    ['Generative Engine Optimization (GEO)', 'services/generative-engine-optimization/']
+  ].map(([label, href]) => [label, pageHref(href)]);
   const navIndustryLinks = [
     ['All Industries', 'industries.html'],
     ['Healthcare & Medical', 'healthcare-medical'], ['Education & EdTech', 'education-edtech'],
@@ -82,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['Manufacturing', 'manufacturing'], ['Automotive', 'automotive'],
     ['Food & Beverage', 'food-beverage'], ['Professional Services', 'professional-services'],
     ['Technology & Software', 'technology-software'], ['Startups & Emerging Brands', 'startups-emerging-brands']
-  ].map(([label, id]) => [label, `industries.html#${id}`]);
+  ].map(([label, id]) => [label, pageHref(`industries.html#${id}`)]);
 
   const enhanceDropdown = (list, link, title, items, key) => {
     if (!list || !link) return null;
@@ -141,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { selector: '.mobile-menu nav ul', items: navServiceLinks, title: 'Services', key: 'services' }
   ].forEach((config) => {
     const list = document.querySelector(config.selector);
-    const link = list && list.querySelector('a[href="services.html"]');
+    const link = list && list.querySelector('a[href$="services.html"]');
     const serviceItem = enhanceDropdown(list, link, config.title, config.items, config.key);
     if (!list || !serviceItem) return;
     const industryItem = document.createElement('li');
@@ -497,6 +501,18 @@ document.addEventListener('DOMContentLoaded', () => {
       desc: 'General digital content production for brands that need a steady stream of visuals.',
       whatWeDo: ['Short-form video', 'Digital creatives', 'Content built for multiple platforms'],
       idealFor: ['Startups', 'Brands', 'Technology', 'Creators']
+    },
+    {
+      name: 'Answer Engine Optimization (AEO)',
+      desc: 'Make your brand more discoverable by optimizing content for search engines, answer engines and conversational search experiences. AEO focuses on helping useful content appear in direct answers and answer-oriented search experiences.',
+      whatWeDo: ['Featured snippet optimization', 'FAQ & question-based content', 'Voice search optimization', 'Structured data & schema markup', 'Conversational search optimization', 'Search intent optimization', 'Knowledge-based content structuring'],
+      idealFor: ['Brands with helpful expertise', 'Businesses answering common customer questions', 'Organizations improving search content']
+    },
+    {
+      name: 'Generative Engine Optimization (GEO)',
+      desc: 'Prepare your brand for the future of AI-powered search and generative discovery. GEO focuses on improving how brand information and content can be understood and potentially referenced in AI-generated responses.',
+      whatWeDo: ['AI search visibility optimization', 'AI-friendly content strategy', 'Brand entity optimization', 'Content structure & semantic optimization', 'Digital authority building', 'Relevant source & citation optimization', 'AI search visibility monitoring'],
+      idealFor: ['Brands building a clear digital presence', 'Businesses with subject-matter expertise', 'Organizations preparing for evolving search behaviour']
     }
   ];
   // Shared read-only project data for the portfolio and case-study pages.
@@ -1036,7 +1052,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <label><span>Your name <b>*</b></span><input name="name" autocomplete="name" required></label>
         <label><span>Email address <b>*</b></span><input name="email" type="email" autocomplete="email" required></label>
         <label><span>Phone number</span><input name="phone" type="tel" autocomplete="tel"></label>
-        <label><span>What do you need? <b>*</b></span><select name="service" required><option value="">Select a service</option><option>Branding &amp; Graphic Design</option><option>Animation &amp; Motion Graphics</option><option>Video Production &amp; Editing</option><option>UI/UX &amp; Web Design</option><option>Digital Marketing</option><option>Other</option></select></label>
+        <label><span>What do you need? <b>*</b></span><select name="service" required><option value="">Select a service</option><option>Branding &amp; Graphic Design</option><option>Animation &amp; Motion Graphics</option><option>Video Production &amp; Editing</option><option>UI/UX &amp; Web Design</option><option>Digital Marketing</option><option>Answer Engine Optimization (AEO)</option><option>Generative Engine Optimization (GEO)</option><option>Other</option></select></label>
         <label class="enquiry-drawer__honeypot">Website<input name="website" tabindex="-1" autocomplete="off"></label>
         <p class="enquiry-drawer__status" aria-live="polite">Submitting opens your email app so you can send the enquiry.</p>
         <button class="enquiry-drawer__submit" type="submit">Send Enquiry <span aria-hidden="true">&#8599;</span></button>

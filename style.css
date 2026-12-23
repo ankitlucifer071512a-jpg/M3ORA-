@@ -1014,6 +1014,16 @@ body.no-cursor .cursor-ring {
   flex: 1;
 }
 
+.services__name small {
+  display: inline-block;
+  margin-left: .18em;
+  color: var(--off-white);
+  font-size: .52em;
+  font-weight: 500;
+  letter-spacing: .08em;
+  vertical-align: .16em;
+}
+
 .services__arrow {
   font-size: 1.4rem;
   opacity: 0;
