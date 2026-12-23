@@ -65,6 +65,8 @@ document.addEventListener('DOMContentLoaded', () => {
     ['Branding & Identity', 'services/branding-identity/'],
     ['Digital Marketing', 'services/digital-marketing/'],
     ['SEO', 'services/seo/'],
+    ['Answer Engine Optimization (AEO)', 'services/answer-engine-optimization/'],
+    ['Generative Engine Optimization (GEO)', 'services/generative-engine-optimization/'],
     ['Social Media Marketing', 'services/social-media-marketing/'],
     ['Google & Meta Ads', 'services/google-meta-ads/'],
     ['Website Development', 'services/website-development/'],
@@ -74,9 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['3D Animation & Visualization', 'services/3d-animation-visualization/'],
     ['Motion Graphics', 'services/motion-graphics/'],
     ['Video Production & Editing', 'services/video-production-editing/'],
-    ['UI/UX & Digital Design', 'services/ui-ux-digital-design/'],
-    ['Answer Engine Optimization (AEO)', 'services/answer-engine-optimization/'],
-    ['Generative Engine Optimization (GEO)', 'services/generative-engine-optimization/']
+    ['UI/UX & Digital Design', 'services/ui-ux-digital-design/']
   ].map(([label, href]) => [label, pageHref(href)]);
   const navIndustryLinks = [
     ['All Industries', 'industries.html'],
