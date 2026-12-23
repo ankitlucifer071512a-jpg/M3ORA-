@@ -13,7 +13,8 @@
 .page-section__heading p { max-width:700px; margin-top:12px; color:var(--dark-soft); line-height:1.7; }
 .page-lead { max-width:850px; font-size:clamp(1.2rem,2.2vw,1.8rem); line-height:1.6; }
 .page-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
-.page-card { padding:26px; border:1px solid rgba(36,41,42,.12); border-radius:14px; background:rgba(255,255,255,.75); }
+.page-card { padding:26px; border:1px solid rgba(36,41,42,.12); border-radius:14px; background:rgba(255,255,255,.75); transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease; }
+.page-card:hover { transform:translateY(-3px); border-color:rgba(63,129,148,.36); box-shadow:0 14px 30px rgba(36,41,42,.075); }
 .page-card h3 { margin:10px 0; font-size:1.2rem; }
 .page-card p { color:var(--dark-soft); line-height:1.65; }
 .page-card__index { color:var(--blue); font-size:.78rem; letter-spacing:.12em; }
@@ -320,7 +321,8 @@
 .portfolio-page .page-section--white { overflow:hidden; }
 .portfolio-page .page-section__inner { max-width:1540px; }
 .portfolio-page .reels__grid { display:flex; gap:20px; overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:thin; scrollbar-color:var(--blue) rgba(63,129,148,.12); padding:4px 2px 18px; }
-.portfolio-page .reel-card { flex:0 0 clamp(260px,22vw,350px); overflow:hidden; scroll-snap-align:start; border:1px solid rgba(36,41,42,.12); border-radius:12px; background:#fff; box-shadow:0 7px 24px rgba(36,41,42,.07); }
+.portfolio-page .reel-card { flex:0 0 clamp(260px,22vw,350px); overflow:hidden; scroll-snap-align:start; border:1px solid rgba(36,41,42,.12); border-radius:12px; background:#fff; box-shadow:0 7px 24px rgba(36,41,42,.07); transition:transform .26s ease,box-shadow .26s ease,border-color .26s ease; }
+.portfolio-page .reel-card:hover,.portfolio-page .reel-card:focus-within { transform:translateY(-4px); border-color:rgba(63,129,148,.38); box-shadow:0 16px 34px rgba(36,41,42,.12); }
 .portfolio-page .reel-card__media:hover { transform:none; }
 .portfolio-page .reel-card__media { aspect-ratio:4/5; }
 .portfolio-page .reel-card__social-actions { padding-bottom:6px; }

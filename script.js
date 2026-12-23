@@ -193,9 +193,12 @@ document.addEventListener('DOMContentLoaded', () => {
   /* -----------------------------------------------------
      3. SCROLL REVEAL (IntersectionObserver)
   ----------------------------------------------------- */
-  const revealTargets = document.querySelectorAll(
-    '.reveal-up, .reveal-line, .reveal-word'
-  );
+  const staggerTargets = document.querySelectorAll('.page-section__heading, .about-split > div, .contact-grid > *, .page-grid > .page-card, .team-card, .service-detail, .search-service-card, .service-offering-grid > article, .service-approach-grid > article');
+  staggerTargets.forEach((element, index) => {
+    element.classList.add('reveal-up');
+    element.style.transitionDelay = `${(index % 4) * 55}ms`;
+  });
+  const revealTargets = document.querySelectorAll('.reveal-up, .reveal-line, .reveal-word');
 
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
     const revealObserver = new IntersectionObserver(
@@ -571,7 +574,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const reelAutoplay = new IntersectionObserver((entries) => entries.forEach((entry) => {
       const video = entry.target.querySelector('video');
       if (!video) return;
-      if (entry.isIntersecting) video.play().catch(() => {});
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.reel-card__media video').forEach((other) => { if (other !== video) other.pause(); });
+        video.play().catch(() => {});
+      }
       else video.pause();
     }), { threshold: .35 });
     document.querySelectorAll('.reel-card:not(#projectGrid .reel-card)').forEach((card) => reelAutoplay.observe(card));
@@ -802,6 +808,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Project filters keep the original project cards and case studies intact. */
   const filterButtons = document.querySelectorAll('.work-filter');
   const projectCards = document.querySelectorAll('.reel-card[data-category]');
+  const workEmpty = document.getElementById('homeWorkEmpty');
   filterButtons.forEach((button) => {
     button.addEventListener('click', () => {
       const filter = button.dataset.filter;
@@ -810,9 +817,12 @@ document.addEventListener('DOMContentLoaded', () => {
         item.classList.toggle('is-active', active);
         item.setAttribute('aria-pressed', String(active));
       });
+      let visibleCount = 0;
       projectCards.forEach((card) => {
         card.hidden = filter !== 'all' && !card.dataset.category.split(' ').includes(filter);
+        if (!card.hidden) visibleCount += 1;
       });
+      if (workEmpty) workEmpty.hidden = visibleCount > 0;
     });
   });
 
@@ -1013,10 +1023,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const showreel = document.getElementById('showreelVideo');
   const showreelSource = 'portfolio/video/ankit_yt.mp4';
   if (showreel) {
-    showreel.addEventListener('loadeddata', () => showreel.closest('.showreel__stage').classList.add('has-video'));
-    showreel.addEventListener('error', () => showreel.closest('.showreel__stage').classList.remove('has-video'));
-    showreel.src = showreelSource;
-    showreel.load();
+    const showreelStage = showreel.closest('.showreel__stage');
+    const placeholderText = showreelStage?.querySelector('.showreel__placeholder p');
+    let showreelRequested = false;
+    const requestShowreel = () => {
+      if (showreelRequested) return;
+      showreelRequested = true;
+      showreel.src = showreelSource;
+      showreel.load();
+    };
+    showreel.addEventListener('loadeddata', () => showreelStage?.classList.add('has-video'));
+    showreel.addEventListener('error', () => {
+      showreelStage?.classList.remove('has-video');
+      if (placeholderText) placeholderText.textContent = 'Showreel unavailable. Check portfolio/video/ankit_yt.mp4';
+    });
+    if (prefersReducedMotion) showreel.autoplay = false;
+    if ('IntersectionObserver' in window) {
+      const showreelObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            requestShowreel();
+            if (!prefersReducedMotion) showreel.play().catch(() => {});
+          } else showreel.pause();
+        });
+      }, { rootMargin: '160px 0px', threshold: .15 });
+      if (showreelStage) showreelObserver.observe(showreelStage);
+      else requestShowreel();
+    } else requestShowreel();
   }
 
   /* Persistent WhatsApp and call actions for quick contact. */
@@ -1052,7 +1085,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <label><span>Your name <b>*</b></span><input name="name" autocomplete="name" required></label>
         <label><span>Email address <b>*</b></span><input name="email" type="email" autocomplete="email" required></label>
         <label><span>Phone number</span><input name="phone" type="tel" autocomplete="tel"></label>
-        <label><span>What do you need? <b>*</b></span><select name="service" required><option value="">Select a service</option><option>Branding &amp; Graphic Design</option><option>Animation &amp; Motion Graphics</option><option>Video Production &amp; Editing</option><option>UI/UX &amp; Web Design</option><option>Digital Marketing</option><option>Answer Engine Optimization (AEO)</option><option>Generative Engine Optimization (GEO)</option><option>Other</option></select></label>
+        <label><span>What do you need? <b>*</b></span><select name="service" required><option value="">Select a service</option><option>Branding &amp; Identity</option><option>Digital Marketing</option><option>SEO</option><option>Social Media Marketing</option><option>Google &amp; Meta Ads</option><option>Website Development</option><option>Custom Software</option><option>AI Solutions</option><option>2D Animation</option><option>3D Animation &amp; Visualization</option><option>Motion Graphics</option><option>Video Production &amp; Editing</option><option>UI/UX &amp; Digital Design</option><option>Answer Engine Optimization (AEO)</option><option>Generative Engine Optimization (GEO)</option><option>Multiple Services</option><option>Other</option></select></label>
         <label class="enquiry-drawer__honeypot">Website<input name="website" tabindex="-1" autocomplete="off"></label>
         <p class="enquiry-drawer__status" aria-live="polite">Submitting opens your email app so you can send the enquiry.</p>
         <button class="enquiry-drawer__submit" type="submit">Send Enquiry <span aria-hidden="true">&#8599;</span></button>

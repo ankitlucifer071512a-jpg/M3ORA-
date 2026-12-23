@@ -21,13 +21,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const video = entry.target.querySelector('video');
         if (!video) return;
         if (entry.isIntersecting) {
+          grid.querySelectorAll('video').forEach((other) => { if (other !== video) other.pause(); });
           if (!video.hasAttribute('src')) { video.src = video.dataset.src; video.load(); }
           video.play().catch(() => {});
         } else video.pause();
       });
     }, { threshold: .35 }) : null;
     projects.forEach((project, index) => {
-      const card = make('article', 'reel-card');
+      const card = make('article', 'reel-card reveal-up');
+      card.style.transitionDelay = `${(index % 4) * 55}ms`;
       card.dataset.category = (projectCategories[index] || []).join(' ');
       card.dataset.visual = String((index % 6) + 1);
       const socialHead = make('div', 'reel-card__social-head');
@@ -65,6 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
       actions.append(like, comment, share, bookmark);
       card.append(socialHead, media, actions, info);
       grid.append(card);
+      requestAnimationFrame(() => card.classList.add('is-visible'));
       if (videoObserver) videoObserver.observe(card);
       else { video.src = video.dataset.src; video.load(); video.play().catch(() => {}); }
 
@@ -203,7 +206,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const visible = results.slice(0, pageSize);
       blogGrid.replaceChildren();
       visible.forEach((article) => {
-        const card = make('article', 'blog-card');
+        const card = make('article', 'blog-card reveal-up');
+        card.style.transitionDelay = `${(visible.indexOf(article) % 4) * 45}ms`;
         card.dataset.category = article.category;
         const visual = make('div', 'blog-card__visual');
         visual.append(document.createComment(` BLOG THUMBNAIL IMAGE: ADD IMAGE HERE (${article.slug}) `));
@@ -215,6 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
         body.append(make('p', 'blog-card__meta', `${article.publishedAt} · ${article.readMinutes} min read`));
         const link = make('a', 'page-card__link', 'Read Article →'); link.href = `blog/${article.slug}/`; body.append(link);
         card.append(visual, body); blogGrid.append(card);
+        requestAnimationFrame(() => card.classList.add('is-visible'));
       });
       if (empty) { empty.hidden = results.length > 0; empty.textContent = published.length ? 'No articles match these filters. Try another search or topic.' : 'Articles will appear here when published.'; }
       if (resultLabel) resultLabel.textContent = `${results.length} ${results.length === 1 ? 'article' : 'articles'}${results.length > visible.length ? ` · showing ${visible.length}` : ''}`;

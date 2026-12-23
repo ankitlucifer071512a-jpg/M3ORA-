@@ -78,16 +78,16 @@
     ====================================================== -->
     <section class="hero" id="hero">
       <div class="hero__container">
-        <p class="hero__eyebrow">M3ORA Creative Studio</p>
+        <p class="hero__eyebrow reveal-up">M3ORA Creative Studio</p>
         <h1 class="hero__headline">
           <span class="reveal-line"><span>Make Ideas</span></span>
           <span class="reveal-line"><span class="hero__highlight">Memorable.</span></span>
         </h1>
-        <p class="hero__support">
+        <p class="hero__support reveal-up">
           M3ORA is where Mind, Motion &amp; Meaning come together to transform ideas
           into memorable visual experiences.
         </p>
-        <div class="hero__actions">
+        <div class="hero__actions reveal-up">
           <a href="#work" class="btn btn--primary">View Our Work</a>
           <a href="#contact" class="btn btn--outline">Start a Project</a>
         </div>
@@ -96,7 +96,7 @@
       <div class="hero__media">
         <img class="hero__marketing" src="Futuristic Digital Marketing Dashboard.png" alt="Futuristic digital marketing dashboard illustration" width="300" height="300" fetchpriority="high">
         <!--
-          Place your M3ORA showreel file at: portfolio/m3ora-showreel.mp4
+          Place your M3ORA showreel file at: portfolio/video/ankit_yt.mp4
           Once the file exists, this video plays automatically and the
           placeholder below is hidden by script.js. Until then, the
           placeholder is shown and no broken video element appears.
@@ -108,7 +108,7 @@
         <div class="hero__media-placeholder" id="heroPlaceholder" role="img" aria-label="M3ORA showreel placeholder">
           <div class="hero__media-frame">
             <span class="hero__media-mark">M3ORA</span>
-            <span class="hero__media-label">Showreel — add portfolio/m3ora-showreel.mp4</span>
+            <span class="hero__media-label">Showreel — add portfolio/video/ankit_yt.mp4</span>
           </div>
         </div>
       </div>
@@ -173,7 +173,7 @@
               muted
               loop
               playsinline
-              preload="metadata"></video>
+              preload="none"></video>
             <span class="reel-card__play" aria-hidden="true">&#9658;</span>
           </div>
           <div class="reel-card__info">
@@ -191,7 +191,7 @@
               muted
               loop
               playsinline
-              preload="metadata"></video>
+              preload="none"></video>
             <span class="reel-card__play" aria-hidden="true">&#9658;</span>
           </div>
           <div class="reel-card__info">
@@ -209,7 +209,7 @@
               muted
               loop
               playsinline
-              preload="metadata"></video>
+              preload="none"></video>
             <span class="reel-card__play" aria-hidden="true">&#9658;</span>
           </div>
           <div class="reel-card__info">
@@ -227,7 +227,7 @@
               muted
               loop
               playsinline
-              preload="metadata"></video>
+              preload="none"></video>
             <span class="reel-card__play" aria-hidden="true">&#9658;</span>
           </div>
           <div class="reel-card__info">
@@ -245,7 +245,7 @@
               muted
               loop
               playsinline
-              preload="metadata"></video>
+              preload="none"></video>
             <span class="reel-card__play" aria-hidden="true">&#9658;</span>
           </div>
           <div class="reel-card__info">
@@ -263,7 +263,7 @@
               muted
               loop
               playsinline
-              preload="metadata"></video>
+              preload="none"></video>
             <span class="reel-card__play" aria-hidden="true">&#9658;</span>
           </div>
           <div class="reel-card__info">
@@ -274,6 +274,7 @@
           </div>
         </div>
       </div>
+      <p class="page-empty home-work-empty" id="homeWorkEmpty" hidden>No selected work is listed in this category yet. Explore another category or view the full portfolio.</p>
       <div class="page-actions home-section-actions"><a class="btn btn--outline" href="work.html">View All Projects</a></div>
     </section>
 
@@ -633,7 +634,7 @@
     <section class="showreel" id="showreel" aria-labelledby="showreelTitle">
       <div class="section-head reveal-up"><p class="section-head__eyebrow">The studio in motion</p><h2 class="section-head__title" id="showreelTitle">Creativity in Motion.</h2></div>
       <div class="showreel__stage reveal-up">
-        <video id="showreelVideo" autoplay muted loop controls playsinline preload="metadata" aria-label="M3ORA studio showreel"></video>
+        <video id="showreelVideo" autoplay muted loop controls playsinline preload="none" aria-label="M3ORA studio showreel"></video>
         <div class="showreel__placeholder"><span class="showreel__mark">M<span>3</span>ORA</span><p>Loading the M3ORA showreel</p></div>
       </div>
     </section>
@@ -727,7 +728,7 @@
         <label>Email address<input name="email" type="email" autocomplete="email" required></label>
         <label>Phone number <span>(optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
         <label>Company / brand<input name="company" autocomplete="organization"></label>
-        <label>Service required<select name="service"><option value="">Choose a service</option><option>Branding &amp; Graphic Design</option><option>2D Animation</option><option>3D Animation</option><option>Motion Graphics</option><option>Video Production &amp; Editing</option><option>UI/UX Design</option><option>Answer Engine Optimization (AEO)</option><option>Generative Engine Optimization (GEO)</option><option>Multiple Services</option><option>Other</option></select></label>
+        <label>Service required<select name="service"><option value="">Choose a service</option><option>Branding &amp; Identity</option><option>Digital Marketing</option><option>SEO</option><option>Social Media Marketing</option><option>Google &amp; Meta Ads</option><option>Website Development</option><option>Custom Software</option><option>AI Solutions</option><option>2D Animation</option><option>3D Animation &amp; Visualization</option><option>Motion Graphics</option><option>Video Production &amp; Editing</option><option>UI/UX &amp; Digital Design</option><option>Answer Engine Optimization (AEO)</option><option>Generative Engine Optimization (GEO)</option><option>Multiple Services</option><option>Other</option></select></label>
         <label>Project budget <span>(optional)</span><input name="budget" placeholder="Your estimate or 'to be discussed'"></label>
         <label>Project timeline<input name="timeline" placeholder="Flexible / target date"></label>
         <label class="enquiry__wide">Tell us about your project<textarea name="message" rows="4" required></textarea></label>

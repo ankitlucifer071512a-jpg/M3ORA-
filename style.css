@@ -205,10 +205,10 @@ body::before {
   transform: translateY(110%);
   transition: transform var(--dur-slow) var(--ease);
 }
-.reveal-line.is-visible span,
-.hero__headline .reveal-line span {
+.reveal-line.is-visible span {
   transform: translateY(0);
 }
+.hero__headline .reveal-line:nth-child(2) span { transition-delay: 120ms; }
 
 .reveal-word {
   display: inline-block;
@@ -426,10 +426,13 @@ body.no-cursor .cursor-ring {
     radial-gradient(34% 36% at 92% 12%, rgba(126, 183, 184, 0.18), transparent 70%),
     radial-gradient(46% 46% at 78% 88%, rgba(205, 228, 229, 0.4), transparent 70%);
   filter: blur(10px);
+  animation: hero-glow-drift 24s ease-in-out infinite alternate;
 }
 
+@keyframes hero-glow-drift { from { transform:translate3d(-1.2%,0,0) scale(1); } to { transform:translate3d(1.2%,1%,0) scale(1.025); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .hero::before { filter: none; }
+  .hero::before { filter: none; animation:none; }
 }
 
 .hero__container {
@@ -447,6 +450,7 @@ body.no-cursor .cursor-ring {
   font-weight: 500;
   margin-bottom: 22px;
 }
+.hero__eyebrow.reveal-up { transition-delay: 40ms; }
 
 .hero__headline {
   font-size: clamp(3rem, 9vw, 7.5rem);
@@ -466,12 +470,14 @@ body.no-cursor .cursor-ring {
   color: var(--dark-soft);
   margin-bottom: 40px;
 }
+.hero__support.reveal-up { transition-delay: 170ms; }
 
 .hero__actions {
   display: flex;
   gap: 18px;
   flex-wrap: wrap;
 }
+.hero__actions.reveal-up { transition-delay: 280ms; }
 
 .hero__media {
   max-width: var(--container);
@@ -584,7 +590,10 @@ body.no-cursor .cursor-ring {
   gap: clamp(16px, 2vw, 28px);
 }
 
-.reel-card { grid-column: span 2; }
+.reel-card { grid-column: span 2; transition:transform var(--dur-med) var(--ease),box-shadow var(--dur-med) var(--ease); }
+.reel-card:hover,.reel-card:focus-within { transform:translateY(-4px); box-shadow:0 18px 38px rgba(36,41,42,.14); }
+.reel-card__name { transition:color var(--dur-fast) var(--ease); }
+.reel-card:hover .reel-card__name,.reel-card:focus-within .reel-card__name { color:var(--blue); }
 
 .reel-card__media {
   position: relative;
