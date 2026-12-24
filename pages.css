@@ -195,6 +195,20 @@
   .page-grid .page-card { padding:22px; }
 }
 
+@media(max-width:768px) {
+  .about-page-body { width:100%; max-width:100%; overflow-x:clip; }
+  .about-page-body .navbar { left:0; right:0; width:100%; max-width:100%; }
+  .about-page-body .navbar__inner { width:100%; max-width:100%; min-width:0; padding-left:20px; padding-right:20px; gap:12px; }
+  .about-page-body .navbar__logo { min-width:0; flex:0 1 auto; }
+  .about-page-body .navbar__logo img { display:block; width:auto; max-width:42vw; height:32px; object-fit:contain; object-position:left center; }
+  .about-page { width:100%; min-width:0; overflow-x:clip; }
+  .about-page > .page-hero,.about-page > .page-section { width:100%; max-width:100%; min-width:0; }
+  .about-page .about-split { width:100%; min-width:0; grid-template-columns:minmax(0,1fr); gap:24px; }
+  .about-page .about-split > * { width:100%; min-width:0; }
+  .about-page .about-visual--brand { width:100%; max-width:100%; }
+  .about-page h1,.about-page h2,.about-page p { overflow-wrap:anywhere; }
+}
+
 /* Shared Services and Industries navigation panels. */
 .navbar__nav,.navbar__inner,.navbar__links { overflow:visible; }
 .nav-dropdown { position:relative; }
