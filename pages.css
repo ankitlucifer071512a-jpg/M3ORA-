@@ -205,7 +205,8 @@
   .about-page > .page-hero,.about-page > .page-section { width:100%; max-width:100%; min-width:0; }
   .about-page .about-split { width:100%; min-width:0; grid-template-columns:minmax(0,1fr); gap:24px; }
   .about-page .about-split > * { width:100%; min-width:0; }
-  .about-page .about-visual--brand { width:100%; max-width:100%; }
+  .about-page .about-visual--brand { width:min(100%,420px); max-width:100%; aspect-ratio:1.7/1; justify-self:center; }
+  .about-page .about-visual--brand img { width:100%; max-width:100%; height:100%; object-fit:contain; }
   .about-page h1,.about-page h2,.about-page p { overflow-wrap:anywhere; }
 }
 
