@@ -961,7 +961,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const status = document.getElementById('feedbackStatus');
     const reviewStage = document.getElementById('reviewStage');
     const reviewPosition = document.getElementById('reviewPosition');
-    const supabase = window.M3ORA_SUPABASE || {};
+    const reviewsEndpoint = 'api/reviews.php';
     let reviews = [];
     let activeReview = 0;
     let reviewTimer;
@@ -1018,15 +1018,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const loadReviews = async () => {
-      if (!supabase.url || !supabase.anonKey || supabase.url.includes('YOUR_')) {
-        if (reviewPosition) reviewPosition.textContent = 'Connect Supabase to load client reviews';
-        return;
-      }
       try {
-        const endpoint = `${supabase.url.replace(/\/$/, '')}/rest/v1/m3ora_reviews?select=id,rating,name,project,feedback,created_at&public_approval=eq.true&order=created_at.desc&limit=30`;
-        const response = await fetch(endpoint, { headers: { apikey: supabase.anonKey, Authorization: `Bearer ${supabase.anonKey}` } });
+        const response = await fetch(reviewsEndpoint, { headers: { Accept: 'application/json' }, cache: 'no-store' });
         if (!response.ok) throw new Error(`Review loading failed (${response.status})`);
-        reviews = await response.json();
+        const payload = await response.json();
+        reviews = Array.isArray(payload.reviews) ? payload.reviews : [];
         if (!reviews.length) {
           if (reviewPosition) reviewPosition.textContent = 'Be the first to share a client story';
           return;
@@ -1067,29 +1063,32 @@ document.addEventListener('DOMContentLoaded', () => {
         feedbackForm.elements.publicApproval.focus();
         return;
       }
-      if (!supabase.url || !supabase.anonKey || supabase.url.includes('YOUR_')) {
-        status.textContent = 'Supabase is not connected yet. Add the project URL and anon key to supabase-config.js.';
-        return;
-      }
       const submitButton = feedbackForm.querySelector('[type="submit"]');
       submitButton.disabled = true;
       status.textContent = 'Sending your rating…';
       const review = {
         rating,
+        email: String(values.get('email') || '').trim(),
         name: String(values.get('name') || '').trim().slice(0, 80) || 'M3ORA Client',
         project: String(values.get('project') || '').trim().slice(0, 100),
         feedback: String(values.get('feedback') || '').trim().slice(0, 1000),
         public_approval: true
       };
-      fetch(`${supabase.url.replace(/\/$/, '')}/rest/v1/m3ora_reviews`, {
+      fetch(reviewsEndpoint, {
         method: 'POST',
-        headers: { apikey: supabase.anonKey, Authorization: `Bearer ${supabase.anonKey}`, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify(review)
-      }).then((response) => {
-        if (!response.ok) throw new Error(`Review submission failed (${response.status})`);
-        return response.json();
+      }).then(async (response) => {
+        const payload = await response.json();
+        if (!response.ok) {
+          const error = new Error(`Review submission failed (${response.status})`);
+          error.status = response.status;
+          error.payload = payload;
+          throw error;
+        }
+        return payload;
       }).then((saved) => {
-        reviews.unshift(saved[0] || review);
+        reviews.unshift(saved.review || review);
         showReview(0);
         feedbackForm.reset();
         ratingField.value = '';
@@ -1101,7 +1100,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }).catch((error) => {
         console.error('Could not submit M3ORA review:', error);
-        status.textContent = 'We could not save your review right now. Please try again in a moment.';
+        status.textContent = error.status === 409
+          ? 'This review was already submitted recently.'
+          : error.status === 422
+            ? 'Please check your email, rating and public display consent.'
+            : 'We could not save your review right now. Please try again in a moment.';
       }).finally(() => { submitButton.disabled = false; });
     });
   }

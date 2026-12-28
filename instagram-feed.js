@@ -7,6 +7,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const config = window.M3ORA_INSTAGRAM || {};
   const cacheKey = 'm3ora-instagram-feed-v1';
   const profileUrl = 'https://www.instagram.com/m3ora_creative_studio/';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let loopSpan = 0;
+  let lastScrollLeft = 0;
+  let pointerStart = null;
+  let isCarouselVisible = false;
+  let isHovered = false;
+  let frameTime = 0;
   const make = (tag, className, text) => {
     const element = document.createElement(tag);
     if (className) element.className = className;
@@ -118,7 +125,6 @@ document.addEventListener('DOMContentLoaded', () => {
       video.playsInline = true;
       video.muted = true;
       video.loop = true;
-      video.autoplay = true;
       video.controls = true;
       video.setAttribute('aria-label', `${typeLabel} from M3ORA Instagram`);
       video.addEventListener('loadeddata', () => { if (image) image.hidden = true; });
@@ -170,29 +176,71 @@ document.addEventListener('DOMContentLoaded', () => {
     const unique = [...new Map(posts.filter((post) => post.id && post.permalink).map((post) => [post.id, post])).values()]
       .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
     if (!unique.length) {
+      loopSpan = 0;
       setEmpty(payload?.status === 'not_connected'
         ? 'Instagram feed sync is not connected yet. Follow M3ORA on Instagram for our latest work.'
         : 'No recent posts are available right now. Please visit our Instagram profile for the latest updates.');
-      status.textContent = payload?.status === 'not_connected' ? 'Automatic Instagram sync is awaiting Meta authorization and Worker setup.' : 'No recent posts found.';
+      status.textContent = payload?.status === 'not_connected' ? 'Instagram sync is waiting for backend setup.' : 'No recent posts found.';
       return;
     }
-    track.replaceChildren(...unique.slice(0, 12).map(createCard));
-    if ('IntersectionObserver' in window) {
-      const videoObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        const video = entry.target.querySelector('video');
-        if (!video) return;
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      }), { threshold: .35 });
-      track.querySelectorAll('.instagram-card video').forEach((video) => videoObserver.observe(video.closest('.instagram-card')));
-    } else track.querySelectorAll('.instagram-card video').forEach((video) => video.play().catch(() => {}));
+    const cards = unique.slice(0, 12).map(createCard);
+    track.replaceChildren(...cards);
+    const appendDuplicateSet = () => {
+      const duplicates = cards.map((card) => {
+        const duplicate = card.cloneNode(true);
+        duplicate.classList.add('instagram-card--duplicate');
+        duplicate.setAttribute('aria-hidden', 'true');
+        duplicate.inert = true;
+        return duplicate;
+      });
+      track.append(...duplicates);
+      return duplicates;
+    };
+    const duplicateCards = appendDuplicateSet();
+    requestAnimationFrame(() => {
+      loopSpan = duplicateCards[0] ? duplicateCards[0].offsetLeft - cards[0].offsetLeft : 0;
+      const missingWidth = loopSpan + carousel.clientWidth + 8 - track.scrollWidth;
+      const extraSets = loopSpan > 0 ? Math.min(20, Math.max(0, Math.ceil(missingWidth / loopSpan))) : 0;
+      for (let index = 0; index < extraSets; index += 1) appendDuplicateSet();
+      lastScrollLeft = carousel.scrollLeft;
+    });
     status.textContent = stale ? 'Showing the last synchronized posts while Instagram is temporarily unavailable.' : `Showing ${Math.min(unique.length, 12)} recent Instagram posts.`;
     try { localStorage.setItem(cacheKey, JSON.stringify({ posts: unique.slice(0, 12), updatedAt: payload.updatedAt || new Date().toISOString() })); } catch (_) { /* Storage may be unavailable in private browsing. */ }
   };
 
   document.getElementById('instagramPrev')?.addEventListener('click', () => carousel.scrollBy({ left: -carousel.clientWidth * .82, behavior: 'smooth' }));
   document.getElementById('instagramNext')?.addEventListener('click', () => carousel.scrollBy({ left: carousel.clientWidth * .82, behavior: 'smooth' }));
-  let pointerStart = null;
+  carousel.addEventListener('mouseenter', () => { isHovered = true; });
+  carousel.addEventListener('mouseleave', () => { isHovered = false; });
+  carousel.addEventListener('scroll', () => {
+    const currentScrollLeft = carousel.scrollLeft;
+    if (loopSpan > 0 && currentScrollLeft >= loopSpan) {
+      carousel.scrollLeft = currentScrollLeft - loopSpan;
+      lastScrollLeft = carousel.scrollLeft;
+      return;
+    }
+    if (loopSpan > 0 && currentScrollLeft <= 0 && lastScrollLeft > 0) {
+      carousel.scrollLeft = loopSpan + currentScrollLeft;
+      lastScrollLeft = carousel.scrollLeft;
+      return;
+    }
+    lastScrollLeft = currentScrollLeft;
+  }, { passive: true });
+  if ('IntersectionObserver' in window) {
+    const carouselObserver = new IntersectionObserver(([entry]) => { isCarouselVisible = entry.isIntersecting; }, { threshold: .1 });
+    carouselObserver.observe(carousel);
+  } else isCarouselVisible = true;
+  let interactionUntil = 0;
+  carousel.addEventListener('pointerdown', () => { interactionUntil = performance.now() + 2500; }, { passive: true });
+  carousel.addEventListener('wheel', () => { interactionUntil = performance.now() + 2500; }, { passive: true });
+  const animateCarousel = (time) => {
+    if (frameTime && time > interactionUntil && isCarouselVisible && !isHovered && !pointerStart && !carousel.contains(document.activeElement) && !document.hidden && !reduceMotion && loopSpan > 0) {
+      carousel.scrollLeft += Math.min(time - frameTime, 50) * .018;
+    }
+    frameTime = time;
+    requestAnimationFrame(animateCarousel);
+  };
+  if (!reduceMotion) requestAnimationFrame(animateCarousel);
   carousel.addEventListener('pointerdown', (event) => {
     if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('a,button,video')) return;
     pointerStart = { x: event.clientX, scrollLeft: carousel.scrollLeft };

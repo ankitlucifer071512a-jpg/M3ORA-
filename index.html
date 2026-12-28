@@ -690,14 +690,16 @@
             <button type="button" data-rating="4" aria-label="4 stars" aria-pressed="false">&#9733;</button>
             <button type="button" data-rating="5" aria-label="5 stars" aria-pressed="false">&#9733;</button>
           </div>
+          <label>Email address <span>(kept private)</span><input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>
           <label>Your name <span>(optional)</span><input name="name" autocomplete="name" placeholder="How should we credit you?"></label>
           <label>Project or service <span>(optional)</span><input name="project" placeholder="For example, brand identity or video editing"></label>
           <label>Your feedback <span>(optional)</span><textarea name="feedback" rows="3" placeholder="What stood out about working together?"></textarea></label>
           <input type="hidden" name="rating" value="">
           <label class="feedback-card__consent"><input type="checkbox" name="publicApproval" required><span>I agree to show my rating and feedback publicly on the M3ORA website.</span></label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
           <p class="feedback-card__status" id="feedbackStatus" aria-live="polite">Your review will appear on the website after you submit it.</p>
           <button class="btn btn--primary feedback-card__submit" type="submit">Send Your Rating <span aria-hidden="true">&#8599;</span></button>
-          <small class="feedback-card__note">Please don’t include private or sensitive information.</small>
+          <small class="feedback-card__note">Your email stays private and won’t appear with your review.</small>
         </form>
       </div>
     </section>
@@ -800,7 +802,6 @@
 
   <button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>
 
-  <script src="supabase-config.js"></script>
   <script src="script.js"></script>
   <script src="instagram-config.js"></script>
   <script src="instagram-feed.js"></script>

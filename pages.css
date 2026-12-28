@@ -424,7 +424,7 @@ body.has-enquiry-drawer { overflow:hidden; }
 @media(max-width:800px) { .client-feedback__inner { grid-template-columns:1fr; gap:34px; } .client-feedback__intro { max-width:680px; } }
 @media(max-width:520px) { .feedback-card { padding:23px 18px; } .feedback-stars button { width:40px; height:40px; } }
 
-/* Client review wall: rotating, consented reviews from Supabase. */
+/* Client review wall: rotating, consented client reviews. */
 .review-wall { margin-top:clamp(42px,6vw,72px); max-width:590px; }
 .review-wall__heading { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:18px; }
 .review-wall__heading .feedback-card__eyebrow { margin-bottom:7px; }
@@ -473,6 +473,7 @@ body.has-enquiry-drawer { overflow:hidden; }
 .instagram-carousel.is-dragging { cursor:grabbing; scroll-behavior:auto; scroll-snap-type:none; user-select:none; }
 .instagram-carousel__track { display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 54px)/4); gap:18px; padding:4px 2px 16px; }
 .instagram-card { min-width:0; overflow:hidden; border:1px solid rgba(36,41,42,.11); border-radius:14px; background:#fff; scroll-snap-align:start; box-shadow:0 7px 22px rgba(36,41,42,.045); transition:transform .22s ease,box-shadow .22s ease; }
+.instagram-card--duplicate { pointer-events:none; }
 .instagram-card:hover { transform:translateY(-4px); box-shadow:0 14px 30px rgba(36,41,42,.11); }
 .instagram-card__top { display:flex; align-items:center; gap:9px; min-height:48px; padding:10px 12px; }
 .instagram-card__icon { width:26px; height:26px; display:grid; place-items:center; flex:0 0 auto; color:var(--blue); }

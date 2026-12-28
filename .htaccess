@@ -1,0 +1,5 @@
+Options -Indexes
+
+<FilesMatch "^(\.env|\.env\..*|m3ora\.env|composer\.(json|lock))$|\.(sql|sql\.gz|sql\.zip)$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+m3ora.env
+private/
+*.sql.gz
+*.sql.zip
+*_backup.sql
+*backup*.sql
